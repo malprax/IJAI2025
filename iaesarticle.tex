@@ -1,0 +1,484 @@
+\documentclass{iaesarticle}
+
+%%required package. add for your convenient, but do not remove the initial
+\setlength{\headsep}{0.15in}
+\usepackage{amsmath, amsfonts, amssymb, float, fancyhdr}
+\usepackage[figuresright]{rotating}
+\usepackage{authblk, graphicx, indentfirst, lastpage, lipsum}
+\usepackage{pifont}
+\renewcommand{\Authsep}{, }
+\renewcommand{\Authand}{, }
+\renewcommand{\Authands}{, }
+\setlength{\affilsep}{0cm}
+\renewcommand\Authfont{\normalsize}
+\renewcommand\Affilfont{\fontsize{8}{10}\mdseries}
+\makeatletter
+\renewcommand{\@biblabel}[1]{[#1]\hfill}
+\renewcommand\AB@authnote[1]{\textsuperscript{\normalfont\bfseries#1}}
+\makeatother
+\usepackage[font=normalsize=]{subfig, caption}
+\usepackage{epstopdf}
+\usepackage[left=3cm, right=2.5cm, top=2.5cm, bottom=2.5cm, includehead, includefoot]{geometry}
+\usepackage[justification=centering]{caption}
+\captionsetup{labelsep=period}
+\usepackage{titlesec}
+\usepackage[table]{xcolor}
+\titleformat{\section}
+{\normalfont\normalsize\bfseries\uppercase}{\thesection}{1.7em}{} 
+\titleformat{\subsection}
+{\normalfont\normalsize\bfseries}{\thesubsection}{.95em}{}
+\titleformat{\subsubsection}
+{\bfseries}{\thesubsubsection}{.2em}{}
+\titlespacing*{\section}{0cm}{0.7cm}{0cm}
+\usepackage{enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{ragged2e}
+\usepackage{hyperref,graphicx}
+\usepackage{multirow}
+\usepackage{fleqn}
+
+
+%%leave copyright info to the editor
+\CopyrightLine[]{}{\textit{This is an open access article under the \textcolor{blue}{\underline{CC BY-SA}} license.}
+\vspace{.5em}}
+
+%%author
+\author[1,2]{\bfseries Abdel-Rahman Hedar}
+\author[3]{\bfseries Patricia Melin}
+\author[4]{\bfseries Kennedy Okokpujie}
+
+
+%%author's affiliation
+\affil[1]{Department of Computer Science, Faculty of Computers \& Information, Assiut University, Assiut, Egypt}
+\affil[2]{Department of Computer Science in Jamoum, Umm Al-Qura University, Makkah, Saudi Arabia}
+\affil[3]{Division of Graduate Studies, Tijuana Institute of Technology, Tijuana, Mexico}
+\affil[4]{Department of Electrical and Information Engineering, College of Engineering, Covenant University, Ogun State, Nigeria}
+
+
+
+%%title and shortitle (for footer)
+\title{Paper’s title should be the fewest possible words that accurately describe the content of the paper}
+\shorttitle{Paper’s title should be the fewest possible words that accurately describe ... (First Author)}
+
+%%starting
+\begin{document}
+\setcounter{page}{1}
+
+%%indentation. do not change
+\setlength{\parindent}{1.27cm}
+
+%%header and footer setting. do not change
+\pagestyle{fancy}
+\fancyhfoffset{0cm}
+
+%%journal info
+\journalname{IAES International Journal of Artificial Intelligence (IJ-AI)}
+\journalshortname{Int J Artif Intell}
+\journalhomepage{http://ijai.iaescore.com}
+\vol{99}
+\no{1}
+\months{Month}
+\years{2099}
+\issn{2252-8938}
+\DOI{10.11591}
+\pagefirst{1}
+\pagelast{1x}
+
+%%build title
+\maketitle
+
+%%border setting. do not change
+\hrule
+\vspace{.1em}
+\hrule
+\vspace{.5em}
+\noindent
+\parbox[t][][s]{0.315\textwidth}{%
+\textbf{Article Info}
+\vspace{.5em}
+\hrule
+\vspace{.5em}
+\begin{history}
+\vspace{.5em}
+
+%%article info. editor's privilege
+Received month dd, yyyy
+
+Revised month dd, yyyy
+
+Accepted month dd, yyyy
+
+\vspace{.7em}
+\end{history}
+\vspace{.5em}
+\hrule
+\vspace{.5em}
+\begin{keyword} 
+\vspace{.5em}
+%%write keyword here. separate by \sep
+First keyword \sep Second keyword \sep Third keyword \sep Fourth keyword \sep Fifth keyword
+\vspace{.5em}
+\end{keyword}
+\vspace{\fill}
+}
+\parbox{0.020\textwidth}{\hspace{0.5em}}
+\parbox[t][][s]{0.65\textwidth}{%
+\begin{abstract}
+\vspace{.3em}
+%% Text of abstract
+An abstract is often presented separate from the article, so it must be able to stand alone.  A well-prepared abstract enables the reader to identify the basic content of a document quickly and accurately, to determine its relevance to their interests, and thus to decide whether to read the document in its entirety. The abstract should be informative and completely self-explanatory, provide a clear statement of the problem, the proposed approach or solution, and point out major findings and conclusions. \textbf{The Abstract should be 100 to 200 words in length}. References should be avoided, but if essential, then cite the author(s) and year(s). Standard nomenclature should be used, and non-standard or uncommon abbreviations should be avoided, but if essential they must be defined at their first mention in the abstract itself. No literature should be cited. The keyword list provides the opportunity to add 5 to 7 keywords, used by the indexing and abstracting services, in addition to those already present in the title.
+\end{abstract}
+}
+\parbox[l]{\textwidth}{%
+\rule{0.275\textwidth}{0.5pt} \hspace{0.5cm} \hrulefill
+\\
+\emph{\textbf{Corresponding Author:}}
+\vspace{.5em}\\
+%% correspondence info. separate by \\
+Kennedy Okokpujie\\
+Department of Electrical and Information Engineering, College of Engineering, Covenant University\\
+Km. 10 Idiroko Road, Canaan Land, Ota, Ogun State, Nigeria
+\\
+Email: kennedy.okokpujie@covenantuniversity.edu.nga
+}
+\vspace{.5em}
+\hrule
+\vspace{.1em}
+\hrule
+
+
+%% main text
+
+\section{Introduction}
+\label{}
+The main text format consists of flat left-right columns on A4 paper (quarto). The margin text from the left and top are 2.5 cm, right and bottom are 2 cm. The manuscript is written in Microsoft Word, single space, Time New Roman 10 pt, and maximum 12 pages for original research article, or maximum 16 pages for review/survey paper, which can be downloaded at the website: http://ijape.iaescore.com.
+
+The title of an article should consist of the fewest possible words that accurately describe the content of the paper. The title should be succinct and informative and no more than about 12 words in length. Do not use acronyms or abbreviations in your title and do not mention the method you used, unless your paper reports on the development of a new method. Titles are often used in information-retrieval systems. Avoid writing long formulas with  subscripts in the title.. Omit all waste words such as \textit{"A study of ...", "Investigations of ...", "Implementation of ...”, "Observations on ...", "Effect of.....", “Analysis of …”}, “Design of…” etc. 
+
+A concise and factual abstract is required. The abstract should state briefly the purpose of the research, the principal results and major conclusions. An abstract is often presented separately from the article, so it must be able to stand alone. For this reason, References should be avoided, but if essential, then cite the author(s) and year(s). Also, non-standard or uncommon abbreviations should be avoided, but if essential they must be defined at their first mention in the abstract itself. Immediately after the abstract, provide a maximum of 7 keywords, using American spelling and avoiding general and plural terms and multiple concepts (avoid, for example, 'and', 'of'). Be sparing with abbreviations: only abbreviations firmly established in the field may be eligible. These keywords will be used for indexing purposes. Indexing and abstracting services depend on the accuracy of the title, extracting from it keywords useful in cross-referencing and computer searching. An improperly titled paper may never reach the audience for which it was intended, so be specific. 
+
+The Introduction section should provide: i) a clear background, ii) a clear statement of the problem, iii) the relevant literature on the subject, iv) the proposed approach or solution, and v) the new value of research which is innovation (within 3-6 paragraphs). It should be understandable to colleagues from a broad range of scientific disciplines. Organization and citation of the bibliography are made in Institute of Electrical and Electronics Engineers (IEEE) style in sign [1], [2] and so on. The terms in foreign languages are written italic (italic). The text should be divided into sections, each with a separate heading and numbered consecutively [3]. A full article usually follows a standard structure: \textbf{1. INTRODUCTION, 2. THE COMPREHENSIVE THEORETICAL BASIS AND/OR THE PROPOSED METHOD/ALGORITHM} (optional), \textbf{3. METHOD, 4. RESULTS AND DISCUSSION, and 5. CONCLUSION.} The structure is well-known as \textbf{IMRaD} style.
+
+Literature review that has been done author used in the section \textbf{INTRODUCTION} to explain 
+the difference of the manuscript with other papers, that it is innovative, it are used in the section \textbf{METHOD} to describe the step of research and used in the section \textbf{RESULTS AND DISCUSSION} to support the analysis of the results [2]. If the manuscript was written really have high originality, which proposed a new method or algorithm, the additional section after the \textbf{INTRODUCTION} section and before the \textbf{METHOD} section can be added to explain briefly the theory and/or the proposed method/algorithm [4].
+
+\section{Method}
+\label{}
+Explaining the research chronologically, including the research design, research procedures (in the form of algorithms, Pseudocode, or other), how to test, and data acquisition [5]–[7]. The description of the course of research should be supported references, so the explanation can be accepted scientifically [2], [4]. Figures 1-2 and Table 1 are presented center, as shown below and cited in the manuscript [5], [8]–[13]. The settlement curves produced at SG1 has been illustrated in Figure 2(a) and SG2 has been illustrated Figure 2(b).
+
+\begin{figure}[H]
+\centering
+\includegraphics[scale=0.75]{fig1}
+%% make sure to add \vspace{.7em} before figure's caption
+\vspace{.7em}
+\caption{Shows the flowchart of the AI-based models and experimental methods applied}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+  \subfloat[]{
+\hspace{-2cm}
+		\begin{minipage}[c][]{0.5\textwidth}
+	   \centering
+	   \includegraphics[width=8.5cm]{fig2}
+	\end{minipage}}\\
+  \subfloat[]{
+	\hspace{-2cm}
+		\begin{minipage}[c][]{0.5\textwidth}
+	   \centering
+	   \includegraphics[width=8.5cm]{fig3}
+	\end{minipage}}
+	%% make sure to add \vspace{.7em} before figure's caption
+	\vspace{.7em}
+\caption{The relationship of soil settlement and time for (a) SG1 and (b) SG2}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\fontsize{8pt}{10pt}\selectfont
+\caption{The performance of ...}
+\begin{tabular}{ccc}
+\hline
+Variable & Speed (rpm) & Power (kW) \\
+\hline
+x & 10 & 8.6 \\
+y & 15 & 12.4 \\
+z & 20 & 15.3 \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Results and Discussion}
+\label{}
+This section explains the results of research and at the same time is given the comprehensive discussion. Results can be presented in figures, graphs, tables and others that make the reader understand easily [14], [15]. The discussion can be made in several sub-sections.
+
+\subsection{Sub section 1}
+Equations should be placed at the center of the line and provided consecutively with equation numbers in parentheses flushed to the right margin, as in (1). The use of Microsoft Equation Editor or MathType is preferred.
+
+\begin{equation}
+E_v - E = \frac{\hbar}{2.m}(k_x^2 + k_y^2)
+\end{equation}
+%% make sure to add \vspace{.005em} after the end of equation
+All symbols that have not been mentioned in the equation should be explained in the following text.
+
+
+\subsection{Sub section 2}
+Proper citation of other works should be made to avoid plagiarism. When referring to a reference item, please use the reference number as in [16] or [17] for multiple references. The use of ”Ref [18]...” should be employed for any reference citation at the beginning of sentence. For any reference with more than 3 or more authors, only the first author is to be written followed by \emph{et al.} (e.g. in [19]). Examples of reference items of different categories shown in the References section. Each item in the references section should be typed using 8 pt font size [20]–[25].
+
+\subsubsection {Subsub section 1}
+yy
+
+\subsubsection {Subsub section 2}
+zz
+
+\section{Conclusion}
+\label{}
+Provide a statement that what is expected, as stated in the "INTRODUCTION" section can ultimately result in "RESULTS AND DISCUSSION" section, so there is compatibility. Moreover, the prospects for the development of research results and the application of further studies can also be added to the next (based on the results and discussion).
+
+\section*{ACKNOWLEDGMENTS (if applicable)}
+\label{}
+This section should acknowledge individuals who provided personal assistance to the work but do not meet the criteria for authorship, detailing their contributions. It is imperative to obtain consent from all individuals listed in the acknowledgments.
+
+\section*{FUNDING INFORMATION (mandatory)}
+\label{}
+This section should describe sources of funding agency that have supported the work. Authors should state how the research described in their article was funded, including grant numbers if applicable. Include the following (or similar) statement if there is no funding involved: Authors state no funding involved.
+
+\section*{AUTHOR CONTRIBUTIONS STATEMENT (mandatory)}
+\label{}
+This journal uses the Contributor Roles Taxonomy (CRediT) to recognize individual author contributions, reduce authorship disputes, and facilitate collaboration. \textbf{The recommended number of authors is at least two, with one of them designated as the corresponding author.} The corresponding author will be responsible for all correspondence related to the paper and must ensure that the other authors are included in the communication regarding submission, revision, and publication processes. We encourage authors to include a statement in the paper that shares and accurately describes each author's contribution. \textbf{To be eligible for authorship, each individual must have contributed to at least one of the following: conceptualization, methodology, formal analysis, or investigation, as well as at least one aspect of writing (either original draft preparation or writing reviews and editing).}
+
+\begin{table}[H]
+	\centering
+	\selectfont
+	\begin{tabular}{lcccccccccccccc}
+		\hline
+		\textbf{Name of Author}\quad\quad\quad\quad\quad\quad & \cellcolor[HTML]{D8F0F8}\textbf{C} & \cellcolor[HTML]{D8F0F8}\textbf{M} & \textbf{So} & \textbf{Va} & \cellcolor[HTML]{D8F0F8}\textbf{Fo} & \cellcolor[HTML]{D8F0F8}\textbf{I} & \textbf{R} & \textbf{D} & \cellcolor[HTML]{FDE9D9}\textbf{O} & \cellcolor[HTML]{FDE9D9}\textbf{E} & \textbf{Vi} & \textbf{Su} & \textbf{P} & \textbf{Fu} \\
+		\hline
+		Author 1 name & \cellcolor[HTML]{D8F0F8}\checkmark & \cellcolor[HTML]{D8F0F8}\checkmark & \checkmark & \checkmark & \cellcolor[HTML]{D8F0F8}\checkmark & \cellcolor[HTML]{D8F0F8}\checkmark &  & \checkmark & \cellcolor[HTML]{FDE9D9}\checkmark & \cellcolor[HTML]{FDE9D9}\checkmark &  &  & \checkmark &  \\
+		Author 2 name &  \cellcolor[HTML]{D8F0F8}& \cellcolor[HTML]{D8F0F8}\checkmark &  &  & \cellcolor[HTML]{D8F0F8} & \cellcolor[HTML]{D8F0F8}\checkmark &  & \checkmark & \cellcolor[HTML]{FDE9D9}\checkmark & \cellcolor[HTML]{FDE9D9}\checkmark & \checkmark & \checkmark &  &  \\
+		Author 3 name & \cellcolor[HTML]{D8F0F8}\checkmark & \cellcolor[HTML]{D8F0F8} & \checkmark & \checkmark & \cellcolor[HTML]{D8F0F8} & \cellcolor[HTML]{D8F0F8}\checkmark &  &  & \cellcolor[HTML]{FDE9D9}\checkmark & \cellcolor[HTML]{FDE9D9} & \checkmark &  & \checkmark & \\
+		... & \cellcolor[HTML]{D8F0F8} & \cellcolor[HTML]{D8F0F8} &  &  &\cellcolor[HTML]{D8F0F8} & \cellcolor[HTML]{D8F0F8} &  &  & \cellcolor[HTML]{FDE9D9} & \cellcolor[HTML]{FDE9D9} &  &  &  & \\
+		Author x name & \cellcolor[HTML]{D8F0F8} & \cellcolor[HTML]{D8F0F8} &  &  & \cellcolor[HTML]{D8F0F8}\checkmark & \cellcolor[HTML]{D8F0F8} &\checkmark &  & \cellcolor[HTML]{FDE9D9} & \cellcolor[HTML]{FDE9D9}\checkmark &  & \checkmark &  & \checkmark\\
+		\hline
+		\multicolumn{15}{c}{
+			\begin{tabular}{llllll}
+				&&&&&\\
+				C &: 	\textbf{C}\fontsize{8}{10}\selectfont onceptualization \quad\quad\quad\quad\quad\quad& I &: 	\textbf{I}\fontsize{8}{10}\selectfont nvestigation & Vi&: 	\textbf{Vi}\fontsize{8}{10}\selectfont sualization  \\
+				M &: 	\textbf{M}\fontsize{8}{10}\selectfont ethodology & R &: 	\textbf{R}\fontsize{8}{10}\selectfont esources & Su&: 	\textbf{Su}\fontsize{8}{10}\selectfont pervision  \\
+				So&: 	\textbf{So}\fontsize{8}{10}\selectfont ftware & D &:	\textbf{D}\fontsize{8}{10}\selectfont ata Curation & P &: 	\textbf{P}\fontsize{8}{10}\selectfont roject Administration  \\
+				Va&: 	\textbf{Va}\fontsize{8}{10}\selectfont lidation & O &:	\fontsize{8}{10}\selectfont Writing - \fontsize{10}{12}\selectfont \textbf{O}\fontsize{8}{10}\selectfont riginal Draft & Fu&: 	\textbf{Fu}\fontsize{8}{10}\selectfont nding Acquisition \\
+				Fo&: 	\textbf{Fo}\fontsize{8}{10}\selectfont rmal Analysis & E &:	\fontsize{8}{10}\selectfont Writing - Review \& \fontsize{10}{12}\selectfont\textbf{E}\fontsize{8}{10}\selectfont diting \quad\quad\quad\quad\quad&  \\
+			\end{tabular}
+		}
+	\end{tabular}
+\end{table}
+
+
+
+\newpage\noindent See the examples below:
+\begin{table}[H]
+	\centering
+	\selectfont
+	\begin{tabular}{lcccccccccccccc}
+		\hline
+		\textbf{Name of Author}\quad\quad\quad\quad\quad\quad & \cellcolor[HTML]{D8F0F8}\textbf{C} & \cellcolor[HTML]{D8F0F8}\textbf{M} & \textbf{So} & \textbf{Va} & \cellcolor[HTML]{D8F0F8}\textbf{Fo} & \cellcolor[HTML]{D8F0F8}\textbf{I} & \textbf{R} & \textbf{D} & \cellcolor[HTML]{FDE9D9}\textbf{O} & \cellcolor[HTML]{FDE9D9}\textbf{E} & \textbf{Vi} & \textbf{Su} & \textbf{P} & \textbf{Fu} \\
+		\hline
+		Abdel-Rahman Hedar & \cellcolor[HTML]{D8F0F8}\checkmark & \cellcolor[HTML]{D8F0F8}\checkmark & \checkmark & \checkmark & \cellcolor[HTML]{D8F0F8}\checkmark &\cellcolor[HTML]{D8F0F8} \checkmark &  & \checkmark & \cellcolor[HTML]{FDE9D9}\checkmark &\cellcolor[HTML]{FDE9D9} \checkmark &  &  & \checkmark &  \\
+		Patricia Melin & \cellcolor[HTML]{D8F0F8} & \cellcolor[HTML]{D8F0F8}\checkmark &  &  & \cellcolor[HTML]{D8F0F8} & \cellcolor[HTML]{D8F0F8}\checkmark &  & \checkmark &\cellcolor[HTML]{FDE9D9} \checkmark & \cellcolor[HTML]{FDE9D9}\checkmark & \checkmark & \checkmark &  &  \\
+		Kennedy Okokpujie & \cellcolor[HTML]{D8F0F8}\checkmark &\cellcolor[HTML]{D8F0F8}  & \checkmark & \checkmark & \cellcolor[HTML]{D8F0F8} & \cellcolor[HTML]{D8F0F8}\checkmark &  &  & \cellcolor[HTML]{FDE9D9}\checkmark &\cellcolor[HTML]{FDE9D9}  & \checkmark &  & \checkmark & \checkmark\\
+		\hline
+	\end{tabular}
+\end{table}
+
+\section*{CONFLICT OF INTEREST STATEMENT (mandatory)}
+\label{}
+To ensure fair and objective decision-making, authors must declare any associations that pose a conflict of interest (financial, personal, or professional) in connection with manuscripts. Non-financial competing interests include a declaration of political, personal, religious, ideological, academic, and intellectual competing interests. The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper. If there are no conflicts of interest, please include the following author's statement: Authors state no conflict of interest.
+
+\section*{INFORMED CONSENT (if applicable)}
+\label{}
+The protection of privacy is a legal right that must not be breached without individual informed consent. In cases where the identification of personal information is necessary for scientific reasons, authors should obtain full documentation of informed consent, including written permission from the patient prior to inclusion in the study. Incorporate the following (or a similar) statement: We have obtained informed consent from all individuals included in this study.
+
+\section*{ETHICAL APPROVAL (if applicable)}
+\label{}
+When papers talk about using people or animals, authors should make it clear that the research followed all national rules and institutional policies, and it was approved by the authors' institutional review board or a similar committee. The Helsinki Declaration's tenets must guide all investigations involving human subjects. Authors must also identify the committee or review board approving the experiments and provide a statement indicating approval of the research. Incorporate the following (or a similar) statement: The research related to human use has been complied with all the relevant national regulations and institutional policies in accordance with the tenets of the Helsinki Declaration and has been approved by the authors' institutional review board or equivalent committee; or: The research related to animal use has been complied with all the relevant national regulations and institutional policies for the care and use of animals.
+
+\section*{DATA AVAILABILITY (mandatory)}
+\label{}
+The data availability statement is a valuable link between a paper’s results and the supporting evidence. It is a brief statement about whether the authors of an article have made the evidence supporting their findings available, and if so, where readers may access it. Data availability statements help to promote transparency and reproducibility in research and to increase the visibility of valuable evidence produced or gathered during the course of research. As part of our commitment to supporting open research, our journal now requires all manuscripts to include a data availability statement in order to be accepted for publication. Examples:
+\begin{itemize}[topsep=0.3ex, itemsep=0.3ex, parsep=0.2ex]
+	\item[-] The supporting data of this study are openly available in [repository's name] at http://doi.org/[doi], reference number [reference number].
+	\item[-] The data that support the findings of this study will be available in [repository's name] [URL / DOI link] following a [6 month] embargo from the date of publication to allow for the commercialization of research findings.
+	\item[-] The data that support the findings of this study are available on request from the corresponding author, [initials: AB]. The data, which contain information that could compromise the privacy of research participants, are not publicly available due to certain restrictions.
+	\item[-] Derived data supporting the findings of this study are available from the corresponding author [initials: AB] on request.
+	\item[-] The data that support the findings of this study are available from [third party]. Restrictions apply to the availability of these data, which were used under license for this study. Data are available [from the authors / at URL] with the permission of [third party].
+	\item[-] The authors confirm that the data supporting the findings of this study are available within the article [and/or its supplementary materials].
+	\item[-] The data that support the findings of this study are available from the corresponding author, [initials: AB], upon reasonable request.
+	\item[-] Data availability is not applicable to this paper as no new data were created or analyzed in this study.
+\end{itemize}
+
+\section*{REFERENCES}
+\label{}
+\footnotesize
+The main references are international journals and proceedings. All references should be to the most pertinent, up-to-date sources \textbf{and the minimum of references} are \textbf{25 entries} (for original research paper) and \textbf{50 entries} (for review/survey paper). References are written in \textbf{IEEE style}. For more complete guide can be accessed at (http://ipmuonline.com/guide/refstyle.pdf). Use of a tool such as \textbf{EndNote, Mendeley}, or \textbf{Zotero} for reference management and formatting, and choose \textbf{IEEE style}. Please use a consistent format for references-see examples (8 pt):
+
+\subsection*{[1] Journal/Periodicals}
+\footnotesize
+\begin{flushleft}
+\textsl{Basic Format:\\}
+\end{flushleft}
+\vspace{-1.1em} 
+J. K. Author, “Title of paper,” \textsl{Abbrev. Title of Journal/Periodical}, vol. x, no. x, pp. xx-xx, Abbrev. Month, year, doi: xxx.\\ 
+\emph{Examples:}
+\begin{enumerate} [leftmargin=*, topsep=0.3ex, itemsep=0.3ex, parsep=0.2ex]
+\footnotesize
+\item[$-$] M. M. Chiampi and L. L. Zilberti, “Induction of electric field in human bodies moving near MRI: An efficient BEM computational procedure,” \textsl{IEEE Transaction on Biomedical Engineering}, vol. 58, pp. 2787–2793, Oct. 2011, doi: 10.1109/TBME.2011.2158315.
+\item[$-$] R. Fardel, M. Nagel, F. Nuesch, T. Lippert, and A. Wokaun, “Fabrication of organic light emitting diode pixels by laser-assisted forward transfer,” \textsl{Appl. Phys. Lett.}, vol. 91, no. 6, Aug. 2007, Art. no. 061103, doi: 10.1063/1.2759475.
+\end{enumerate}
+
+
+\subsection*{[2]	Conference Proceedings}
+\footnotesize
+\begin{flushleft}
+\textsl{Basic Format:\\}
+\end{flushleft}
+\vspace{-1.1em} 
+J. K. Author, “Title of paper,” \textsl{in Abbreviated Name of Conf.}, (location of conference is optional), year, pp. xxx–xxx, doi: xxx. \\
+\emph{Examples:}
+\begin{enumerate} [leftmargin=*, topsep=0.3ex, itemsep=0.3ex, parsep=0.2ex]
+\footnotesize
+\item[$-$] G. Veruggio, “The EURON roboethics roadmap,” in \textsl{Proc. Humanoids ’06: 6th IEEE-RAS Int. Conf. Humanoid Robots}, 2006, pp. 612–617, doi: 10.1109/ICHR.2006.321337. 
+\item[$-$]	J. Zhao, G. Sun, G. H. Loh, and Y. Xie, “Energy-efficient GPU design with reconfigurable in-package graphics memory,” in \textsl{Proc. ACM/IEEE Int. Symp. Low Power Electron. Design (ISLPED)}, Jul. 2012, pp. 403–408, doi: 10.1145/2333660.2333752.
+\end{enumerate}
+
+
+\subsection*{[3] Book}
+\footnotesize
+\begin{flushleft}
+\textsl{Basic Format:\\}
+\end{flushleft}
+\vspace{-1.1em} 
+\footnotesize
+J. K. Author, “Title of chapter in the book,” in \textsl{Title of His Published Book}, X. Editor, Ed., xth ed. City of Publisher, State (only U.S.), Country: Abbrev. of Publisher, year, ch. x, sec. x, pp. xxx–xxx. \\
+\textsl{Examples:}
+\begin{enumerate} [leftmargin=*, topsep=0.3ex, itemsep=0.3ex, parsep=0.2ex]
+\footnotesize
+    \item[$-$] A. Taflove, \textsl{Computational Electrodynamics: The Finite-Difference Time-Domain Method} in Computational Electrodynamics II, vol. 3, 2nd ed. Norwood, MA, USA: Artech House, 1996. 
+		\item[$-$] R. L. Myer, “Parametric oscillators and nonlinear materials,” in \textsl{Nonlinear Optics}, vol. 4, P. G. Harper and B. S. Wherret, Eds., San Francisco, CA, USA: Academic, 1977, pp. 47–160.
+\end{enumerate}
+
+
+%% References
+%%
+%% Following citation commands can be used in the body text:
+%% Usage of \cite is as follows:
+%%   \cite{key}         ==>>  [#]
+%%   \cite[chap. 2]{key} ==>> [#, chap. 2]
+%%
+
+%% References with BibTeX database:
+
+\bibliographystyle{IEEEtran}
+%\bibliography{<your-bib-database>}
+%% Authors are advised to use a BibTeX database file for their reference list.
+%% The provided style IEEEtran.bst formats references is generally used.
+
+%% For references without a BibTeX database:
+
+\begin{thebibliography} {99} 
+\footnotesize
+\itemsep 0pt 
+
+%%The main references are international journals and proceedings. All references should be to the most pertinent, up-to-date sources and the minimum of references are 25. References are written in IEEE style. Please use a consistent format for references – see examples below:
+
+%% \bibitem must have the following form:
+%%   \bibitem{key}...
+%%
+
+\bibitem{1}	T. S. Ustun, C. Ozansoy, and A. Zayegh, “Recent developments in microgrids and example cases around the world—A review,” R\textsl{enew. Sustain. Energy Rev.}, vol. 15, no. 8, pp. 4030–4041, Oct. 2011, doi: 10.1016/j.rser.2011.07.033.
+\bibitem{2}	D. Salomonsson, L. Soder, and A. Sannino, “Protection of Low-Voltage DC Microgrids,” \textsl{IEEE Trans. Power Deliv.}, vol. 24, no. 3, pp. 1045–1053, Jul. 2009, doi: 10.1109/TPWRD.2009.2016622.
+\bibitem{3}	S. Chakraborty and M. G. Simoes, “Experimental Evaluation of Active Filtering in a Single-Phase High-Frequency AC Microgrid,” \textsl{IEEE Trans. Energy Convers.}, vol. 24, no. 3, pp. 673–682, Sep. 2009, doi: 10.1109/TEC.2009.2015998.
+\bibitem{4}	S. A. Hosseini, H. A. Abyaneh, S. H. H. Sadeghi, F. Razavi, and A. Nasiri, “An overview of microgrid protection methods and the factors involved,” \textsl{Renew. Sustain. Energy Rev.}, vol. 64, pp. 174–186, Oct. 2016, doi: 10.1016/j.rser.2016.05.089.
+\bibitem{5}	S. Chen, N. Tai, C. Fan, J. Liu, and S. Hong, “Sequence‐component‐based current differential protection for transmission lines connected with IIGs,” \textsl{IET Gener. Transm. Distrib.}, vol. 12, no. 12, pp. 3086–3096, Jul. 2018, doi: 10.1049/iet-gtd.2017.1507.
+\bibitem{6}	S. Parhizi, H. Lotfi, A. Khodaei, and S. Bahramirad, “State of the Art in Research on Microgrids: A Review,” \textsl{IEEE Access}, vol. 3, pp. 890–925, 2015, doi: 10.1109/ACCESS.2015.2443119.
+\bibitem{7}	S. Chowdhury, S. P. Chowdhury, and P. Crossley, \textsl{Microgrids and Active Distribution Networks.} Institution of Engineering and Technology, 2009.
+\bibitem{8}	R. Ndou, J. I. Fadiran, S. Chowdhury, and S. P. Chowdhury, “Performance comparison of voltage and frequency based loss of grid protection schemes for microgrids,” in \textsl{2013 IEEE Power \& Energy Soc. Gen. Meeting}, 2013, pp. 1–5, doi: 10.1109/PESMG.2013.6672788.
+\bibitem{9}	S. Liu, T. Bi, A. Xue, and Q. Yang, “Fault analysis of different kinds of distributed generators,” in \textsl{2013 IEEE Power \& Energy Soc. Gen. Meeting,} Jul. 2011, pp. 1–6, doi: 10.1109/PES.2011.6039596.
+\bibitem{10}	K. Jennett, F. Coffele, and C. Booth, “Comprehensive and quantitative analysis of protection problems associated with increasing penetration of inverter-interfaced DG,” in \textsl{11th IET Int. Conf. Developments in Power Systems Protection (DPSP 2012),} 2012, pp. P31–P31, doi: 10.1049/cp.2012.0091.
+\bibitem{11}	P. T. Manditereza and R. Bansal, “Renewable distributed generation: The hidden challenges – A review from the protection perspective,” \textit{Renew. Sustain. Energy Rev.}, vol. 58, pp. 1457–1465, May 2016, doi: 10.1016/j.rser.2015.12.276.
+\bibitem{12}	D. M. Bui, S.-L. Chen, K.-Y. Lien, Y.-R. Chang, Y.-D. Lee, and J.-L. Jiang, “Investigation on transient behaviours of a uni-grounded low-voltage AC microgrid and evaluation on its available fault protection methods: Review and proposals,” \textsl{Renew. Sustain. Energy Rev.}, vol. 75, pp. 1417–1452, Aug. 2017, doi: 10.1016/j.rser.2016.11.134.
+\bibitem{13}	T. N. Boutsika and S. A. Papathanassiou, “Short-circuit calculations in networks with distributed generation,” \textsl{Electr. Power Syst. Res.}, vol. 78, no. 7, pp. 1181–1191, Jul. 2008, doi: 10.1016/j.epsr.2007.10.003.
+\bibitem{14}	H. Margossian, G. Deconinck, and J. Sachau, “Distribution network protection considering grid code requirements for distributed generation,” \textsl{IET Gener. Transm. Distrib.}, vol. 9, no. 12, pp. 1377–1381, Sep. 2015, doi: 10.1049/iet-gtd.2014.0987.
+\bibitem{15}	O. Núñez-Mata, R. Palma-Behnke, F. Valencia, A. Urrutia-Molina, P. Mendoza-Araya, and G. Jiménez-Estévez, “Coupling an adaptive protection system with an energy management system for microgrids,” \textsl{Electr. J.}, vol. 32, no. 10, p. 106675, Dec. 2019, doi: 10.1016/j.tej.2019.106675.
+\bibitem{16}	M. Brucoli and T. C. Green, “Fault behaviour in islanded microgrids,” in \textsl{Proc. 19th Int. Conf. Electricity Distribution, CIRED}, 2007, pp. 0548-(1-4).
+\bibitem{17}	I. K. Tarsi, A. Sheikholeslami, T. Barforoushi, and S. M. B. Sadati, “Investigating impacts of distributed generation on distribution networks reliability: A mathematical model,” in \textsl{Proc. 2010 Electric Power Quality and Supply Reliability Conf.,} Jun. 2010, pp. 117–124, doi: 10.1109/PQ.2010.5550010.
+\bibitem{18}	L. K. Kumpulainen and K. T. Kauhaniemi, “Analysis of the impact of distributed generation on automatic reclosing,” in \textsl{IEEE PES Power Syst. Conf. Exposition,} 2004., pp. 1152–1157, doi: 10.1109/PSCE.2004.1397623.
+\bibitem{19}	A. A. Memon and K. Kauhaniemi, “A critical review of AC Microgrid protection issues and available solutions,” \textsl{Electr. Power Syst. Res.}, vol. 129, pp. 23–31, Dec. 2015, doi: 10.1016/j.epsr.2015.07.006.
+\bibitem{20}	H. A. Abdel-Ghany, A. M. Azmy, N. I. Elkalashy, and E. M. Rashad, “Optimizing DG penetration in distribution networks concerning protection schemes and technical impact,” \textsl{Electr. Power Syst. Res.}, vol. 128, pp. 113–122, Nov. 2015, doi: 10.1016/j.epsr.2015.07.005.
+\bibitem{21}	S. Chaitusaney and A. Yokoyama, “An Appropriate Distributed Generation Sizing Considering Recloser-Fuse Coordination,” in \textsl{2005 IEEE/PES Transm. \& Distrib. Conf. Exposition: Asia and Pacific}, pp. 1–6, doi: 10.1109/TDC.2005.1546838.
+\bibitem{22}	H. H. Zeineldin, Y. A.-R. I. Mohamed, V. Khadkikar, and V. R. Pandi, “A Protection Coordination Index for Evaluating Distributed Generation Impacts on Protection for Meshed Distribution Systems,” \textsl{IEEE Trans. Smart Grid}, vol. 4, no. 3, pp. 1523–1532, Sep. 2013, doi: 10.1109/TSG.2013.2263745.
+\bibitem{23}	D. Eltigani and S. Masri, “Challenges of integrating renewable energy sources to smart grids: A review,” \textsl{Renew. Sustain. Energy Rev.}, vol. 52, pp. 770–780, Dec. 2015, doi: 10.1016/j.rser.2015.07.140.
+\bibitem{24}	M. M. Eissa (SIEEE), “Protection techniques with renewable resources and smart grids—A survey,” \textsl{Renew. Sustain. Energy Rev.}, vol. 52, pp. 1645–1667, Dec. 2015, doi: 10.1016/j.rser.2015.08.031.
+\bibitem{25}	A. Oudalov \textsl{et al.}, “Novel Protection Systems for Microgrids,” 2009. [Online]. Available: http://www.microgrids.eu/documents/688.pdf]
+
+
+\end{thebibliography}
+
+\section*{BIOGRAPHIES OF AUTHORS} 
+\normalsize
+In this section, authors are required to provide their professional biography, which should include their academic background, current position, research interests, and any significant contributions to the current study. Additionally, authors should include links to their professional profiles, such as ORCID iD (mandatory) and, if applicable, Google Scholar, Scopus Author ID, or Web of Science (WoS) ResearcherID. This helps establish the author’s academic identity and enhances the visibility of their research.
+
+\noindent Required Information:
+\begin{itemize}[topsep=0.3ex, itemsep=0.3ex, parsep=0.2ex]
+	\item[-] Full name: Include the author's full name as it appears in official records. If preferred, authors may use the format consistent with his/her Scopus profile.
+	\item[-] Email address for each author: Provide the author's professional email address to facilitate correspondence.
+	\item[-] Social media account:
+	\begin{itemize}[topsep=0.3ex, itemsep=0.3ex, parsep=0.2ex]
+		\item[$\blacksquare$] ORCID iD: This is a mandatory. Each author must include their ORCID iD (https://orcid.org/), which helps link his/her research output to their identity.
+		\item[$\blacksquare$] Google Scholar Profile: Include the link to the author's Google Scholar profile. If the author does not have a Google Scholar profile, they may create a new one and include the link.
+		\item[$\blacksquare$] Scopus Author ID: If available, include the Scopus Author ID to enhance visibility on Scopus.
+		\item[$\blacksquare$] Web of Science (WoS) ResearcherID: Include the Web of Science ResearcherID. If the author does not have a WoS profile, they may create a new one and include the link.
+	\end{itemize}
+	\item[-] Brief biography: Provide a concise overview of the author's academic background, research interests, notable publications, and contributions to the current paper. This should be no longer than 150 to 200 words.
+	\item[-] Professional achievements: If available, mention any important awards, recognition, or research projects the author has been involved in.
+	\item[-] Photo Submission: Authors must submit a clear, professional headshot (3x4 cm). The photo should be of high quality, well-lit, and not blurry. Avoid using photos that are overly casual or low resolution.
+\end{itemize}
+
+
+\noindent Below is an example of how to format the biography section for each author:
+
+\section*{BIOGRAPHIES OF AUTHORS}
+%% make sure to add \vspace{-.7em} before \begin{biography}
+\vspace{-.7em} 
+\small
+\begin{biography}[{\includegraphics[width=2.5cm,height=4cm,clip,keepaspectratio]{auth1}}]
+\textbf{Abdel-Rahman Hedar} %% Affiliation and educational background.
+\href{https://orcid.org/0000-0002-9936-5987}{\includegraphics[width=0.02\textwidth]{orcid.png}} 
+\href{https://scholar.google.com.eg/citations?view_op=list_works&hl=en&hl=en&user=ql9fuOIAAAAJ}{\includegraphics[width=0.02\textwidth]{gscholar.png}}
+\href{https://www.scopus.com/authid/detail.uri?authorId=6506883494}{\includegraphics[width=0.02\textwidth]{scopus.png}}
+\href{https://www.webofscience.com/wos/author/record/M-5802-2017/}{\includegraphics[width=0.02\textwidth]{wos.png}} holds a Doctor of Informatics degree from Kyoto University, Japan in 2004. He also received his B.Sc. and M.Sc. (Mathematics) from Assiut University, Egypt in 1993 and 1997, respectively. He is currently an associate professor at Computer Science Department in Jamoum, Umm Al-Qura University, Makkah, Saudi Arabia. He is also an associate professor of artifcial intelligence in Assiut University since January 2012. His research includes meta-heuristics, global optimization, machine learning, data mining, bioinformatics, graph theory and parallel programming. He has published over 70 papers in international journals and conferences. From July 2005 to July 2007, he was a JSPS research fellow in Kyoto University, Japan. He can be contacted at email: ahahmed@uqu.edu.sa or hedar@aun.edu.eg.
+\vspace{.5em}
+\end{biography}
+ 
+
+\begin{biography}[{\includegraphics[width=2.5cm,height=4cm,clip,keepaspectratio]{auth2}}]
+\textbf{Patricia Melin} %% Affiliation and educational background.
+\href{https://orcid.org/0000-0001-5798-1426}{\includegraphics[width=0.02\textwidth]{orcid.png}} 
+\href{https://scholar.google.com/citations?user=Ts6JtfMAAAAJ&hl=en}{\includegraphics[width=0.02\textwidth]{gscholar.png}}
+\href{https://www.scopus.com/authid/detail.uri?authorId=7006491873}{\includegraphics[width=0.02\textwidth]{scopus.png}}
+\href{https://www.webofscience.com/wos/author/record/B-3611-2013}{\includegraphics[width=0.02\textwidth]{wos.png}} received the D.Sc. degree (Doctor Habilitatus D.Sc.) in computer science from the Polish Academy of Sciences, Warsaw, Poland, with the Dissertation “Hybrid Intelligent Systems for Pattern Recognition using Soft Computing”. She is a Professor of Computer Science in the Graduate Division, Tijuana Institute of Technology, Tijuana, Mexico since 1998. In addition, she is serving as Director of Graduate Studies in computer science and Head of the research group on Computational Intelligence (2000–present). Her research interests are in Type-2 Fuzzy Logic, Modular Neural Networks, Pattern Recognition, Neuro-Fuzzy and Genetic-Fuzzy hybrid approaches., She is currently the President of Hispanic American Fuzzy Systems Association (HAFSA) and is the founding Chair of the Mexican Chapter of the IEEE Computational Intelligence Society. She can be contacted at email: pmelin@tectijuana.mx.
+\vspace{.5em}
+\end{biography}
+
+
+\begin{biography}[{\includegraphics[width=2.5cm,height=4cm,clip,keepaspectratio]{auth3}}]
+\textbf{Kennedy Okokpujie} %% Affiliation and educational background.
+\href{https://orcid.org/0000-0002-7594-276X}{\includegraphics[width=0.02\textwidth]{orcid.png}} 
+\href{https://scholar.google.com/citations?user=j5a-U-YAAAAJ&hl=id&oi=ao}{\includegraphics[width=0.02\textwidth]{gscholar.png}}
+\href{https://www.scopus.com/authid/detail.uri?authorId=57200210834}{\includegraphics[width=0.02\textwidth]{scopus.png}}
+\href{https://www.webofscience.com/wos/author/record/AAT-4290-2020}{\includegraphics[width=0.02\textwidth]{wos.png}} holds a Bachelor of Engineering (B.Eng.) in Electrical and Electronics Engineering, Master of Science (M.Sc.) in Electrical and Electronics Engineering, Master of Engineering (M.Eng.) in Electronics and Telecommunication Engineering and Master of Business Administration (MBA), Ph.D in Information and Communication Engineering, besides several professional certificates and skills. He is currently lecturing with the department of Electrical and Information Engineering at Covenant University, Ota, Ogun State, Nigeria. He is a member of the Nigeria Society of Engineers and the Institute of Electrical and Electronics Engineers (IEEE). His research areas of interest include Biometrics, Artificial Intelligent, and Digital signal Processing. He can be contacted at email: kennedy.okokpujie@covenantuniversity.edu.ng.
+\end{biography}
+
+\end{document}
+
+%%
+%% End of file `iaesarticle.tex'. 
