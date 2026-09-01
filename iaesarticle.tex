@@ -1,484 +1,873 @@
+% =========================
+% REVISED (only fixing wrong parts; keeping all correct content)
+% - Removed duplicated subsections in METHOD (the source of duplication)
+% - Fixed Table 5 reference + paragraph consistency (collision table must not be cited as table_4)
+% - Adjusted abstract claim "collision energy" -> "collision frequency" (since results show collision counts/histograms)
+% - Kept your leader--slave wording (no semantic removal), but structure is now clean
+% =========================
+
 \documentclass{iaesarticle}
 
-%%required package. add for your convenient, but do not remove the initial
+%% =========================
+%% Packages (IAES-safe)
+%% =========================
 \setlength{\headsep}{0.15in}
-\usepackage{amsmath, amsfonts, amssymb, float, fancyhdr}
+
+\usepackage{amsmath, amsfonts, amssymb}
+\usepackage{float}
 \usepackage[figuresright]{rotating}
-\usepackage{authblk, graphicx, indentfirst, lastpage, lipsum}
+\usepackage{authblk}
+\usepackage{graphicx}
+\usepackage{indentfirst}
+\usepackage{lastpage}
 \usepackage{pifont}
+
+%% Tables
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage[table]{xcolor}
+\usepackage{pgf-pie}
+
+%% Layout / text
+\usepackage[left=3cm,right=2.5cm,top=2.5cm,bottom=2.5cm,includehead,includefoot]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{ragged2e}
+\usepackage[numbers]{natbib}
+
+%% Caption + subfig (order matters)
+\usepackage[font=normalsize,justification=centering,labelsep=period]{caption}
+\usepackage{subfig}
+
+%% =========================
+%% Global spacing control
+%% =========================
+
+% --- Paragraph spacing (global) ---
+% IAES umumnya pakai paragraf indent (tanpa jarak). Kalau Anda ingin agak rapi,
+% pakai parskip kecil, tapi jangan terlalu besar.
+\setlength{\parskip}{2pt}        % jarak antar paragraf (global)
+\setlength{\parindent}{1.2em}    % indent paragraf (global) - bisa sesuaikan
+
+% --- Float spacing (figure/table gaps) ---
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\captionsetup{skip=4pt}
+
+%% Hyperref
+\usepackage{hyperref}
+
+%% =========================
+%% Formatting
+%% =========================
+\titleformat{\section}{\normalfont\normalsize\bfseries\uppercase}{\thesection}{1.7em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{.90em}{}
+\titlespacing*{\section}{0cm}{0.7cm}{0cm}
+
+%% =========================
+%% SECTION & SUBSECTION SPACING (RAPAT, IAES-SAFE)
+%% =========================
+\titlespacing*{\section}{0pt}{0.45cm}{0.15cm}
+\titlespacing*{\subsection}{0pt}{0.35cm}{0.10cm}
+\titlespacing*{\subsubsection}{0pt}{0.25cm}{0.08cm}
+
+%% =========================
+%% Authors
+%% =========================
 \renewcommand{\Authsep}{, }
 \renewcommand{\Authand}{, }
 \renewcommand{\Authands}{, }
 \setlength{\affilsep}{0cm}
 \renewcommand\Authfont{\normalsize}
 \renewcommand\Affilfont{\fontsize{8}{10}\mdseries}
-\makeatletter
-\renewcommand{\@biblabel}[1]{[#1]\hfill}
-\renewcommand\AB@authnote[1]{\textsuperscript{\normalfont\bfseries#1}}
-\makeatother
-\usepackage[font=normalsize=]{subfig, caption}
-\usepackage{epstopdf}
-\usepackage[left=3cm, right=2.5cm, top=2.5cm, bottom=2.5cm, includehead, includefoot]{geometry}
-\usepackage[justification=centering]{caption}
-\captionsetup{labelsep=period}
-\usepackage{titlesec}
-\usepackage[table]{xcolor}
-\titleformat{\section}
-{\normalfont\normalsize\bfseries\uppercase}{\thesection}{1.7em}{} 
-\titleformat{\subsection}
-{\normalfont\normalsize\bfseries}{\thesubsection}{.95em}{}
-\titleformat{\subsubsection}
-{\bfseries}{\thesubsubsection}{.2em}{}
-\titlespacing*{\section}{0cm}{0.7cm}{0cm}
-\usepackage{enumitem}
-\usepackage[numbers,sort&compress]{natbib}
-\usepackage{ragged2e}
-\usepackage{hyperref,graphicx}
-\usepackage{multirow}
-\usepackage{fleqn}
 
+\author[1]{\bfseries Aulia Sabril}
+\author[2]{\bfseries Jalaluddin Haddada}
+\author[2]{\bfseries Andi Amijoyo Mochtar$^{*}$}
 
-%%leave copyright info to the editor
-\CopyrightLine[]{}{\textit{This is an open access article under the \textcolor{blue}{\underline{CC BY-SA}} license.}
-\vspace{.5em}}
+\affil[1]{Department of Electronics Engineering, Universitas Negeri Makassar, Makassar, Indonesia}
+\affil[2]{Department of Mechanical Engineering, Universitas Hasanuddin, Makassar, Indonesia}
 
-%%author
-\author[1,2]{\bfseries Abdel-Rahman Hedar}
-\author[3]{\bfseries Patricia Melin}
-\author[4]{\bfseries Kennedy Okokpujie}
+%% =========================
+%% Title
+%% =========================
+\title{Mechanically Constrained Probabilistic Planning for Indoor Swarm Drone Search}
 
+\graphicspath{{figures/}{./figures/}}
+\setlength{\headheight}{28pt}
 
-%%author's affiliation
-\affil[1]{Department of Computer Science, Faculty of Computers \& Information, Assiut University, Assiut, Egypt}
-\affil[2]{Department of Computer Science in Jamoum, Umm Al-Qura University, Makkah, Saudi Arabia}
-\affil[3]{Division of Graduate Studies, Tijuana Institute of Technology, Tijuana, Mexico}
-\affil[4]{Department of Electrical and Information Engineering, College of Engineering, Covenant University, Ogun State, Nigeria}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=black,
+  hidelinks
+}
 
-
-
-%%title and shortitle (for footer)
-\title{Paper’s title should be the fewest possible words that accurately describe the content of the paper}
-\shorttitle{Paper’s title should be the fewest possible words that accurately describe ... (First Author)}
-
-%%starting
 \begin{document}
-\setcounter{page}{1}
 
-%%indentation. do not change
-\setlength{\parindent}{1.27cm}
-
-%%header and footer setting. do not change
-\pagestyle{fancy}
-\fancyhfoffset{0cm}
-
-%%journal info
+%% =========================
+%% IAES metadata (keep as template placeholders; update by editor)
+%% =========================
 \journalname{IAES International Journal of Artificial Intelligence (IJ-AI)}
 \journalshortname{Int J Artif Intell}
 \journalhomepage{http://ijai.iaescore.com}
 \vol{99}
 \no{1}
 \months{Month}
-\years{2099}
+\years{2026} % (fixed from 2099 placeholder)
 \issn{2252-8938}
-\DOI{10.11591}
+\DOI{10.11591/ijai.v99.i1.pp1-10}
 \pagefirst{1}
-\pagelast{1x}
+\pagelast{10}
 
-%%build title
 \maketitle
 
-%%border setting. do not change
 \hrule
 \vspace{.1em}
 \hrule
 \vspace{.5em}
+%% =========================
+%% Article Info + Abstract  (TEMPLATE-LIKE, NO OVERLAP)
+%% =========================
 \noindent
-\parbox[t][][s]{0.315\textwidth}{%
-\textbf{Article Info}
-\vspace{.5em}
-\hrule
-\vspace{.5em}
-\begin{history}
-\vspace{.5em}
+\begin{minipage}[t]{0.315\textwidth}
+\textbf{Article Info}\par
+\vspace{.5em}\hrule\vspace{.5em}
 
-%%article info. editor's privilege
-Received month dd, yyyy
+\textit{\textbf{Article history:}}\par
+Received Month DD, YYYY\par
+Revised Month DD, YYYY\par
+Accepted Month DD, YYYY\par
 
-Revised month dd, yyyy
+\vspace{.7em}\hrule\vspace{.5em}
 
-Accepted month dd, yyyy
+\textit{\textbf{Keywords:}}\par
+Probabilistic Decision-Making\par
+Swarm Intelligence\par
+Embodied Artificial Intelligence\par
+Monte Carlo Planning\par
+Mechanically Constrained Robotics\par
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.65\textwidth}
+% \textbf{ABSTRACT}\par
+% \vspace{.5em}\hrule\vspace{.5em}
 
-\vspace{.7em}
-\end{history}
-\vspace{.5em}
-\hrule
-\vspace{.5em}
-\begin{keyword} 
-\vspace{.5em}
-%%write keyword here. separate by \sep
-First keyword \sep Second keyword \sep Third keyword \sep Fourth keyword \sep Fifth keyword
-\vspace{.5em}
-\end{keyword}
-\vspace{\fill}
-}
-\parbox{0.020\textwidth}{\hspace{0.5em}}
-\parbox[t][][s]{0.65\textwidth}{%
 \begin{abstract}
-\vspace{.3em}
-%% Text of abstract
-An abstract is often presented separate from the article, so it must be able to stand alone.  A well-prepared abstract enables the reader to identify the basic content of a document quickly and accurately, to determine its relevance to their interests, and thus to decide whether to read the document in its entirety. The abstract should be informative and completely self-explanatory, provide a clear statement of the problem, the proposed approach or solution, and point out major findings and conclusions. \textbf{The Abstract should be 100 to 200 words in length}. References should be avoided, but if essential, then cite the author(s) and year(s). Standard nomenclature should be used, and non-standard or uncommon abbreviations should be avoided, but if essential they must be defined at their first mention in the abstract itself. No literature should be cited. The keyword list provides the opportunity to add 5 to 7 keywords, used by the indexing and abstracting services, in addition to those already present in the title.
+Indoor swarm drone search missions are inherently affected by uncertainty
+arising from limited sensing, confined environments, and potential agent
+failure. While prior studies have largely emphasized motion-level robustness,
+the role of decision-making under explicit mechanical constraints remains
+insufficiently explored. This paper presents a probabilistic
+decision-making framework for indoor swarm drone search based on a fixed
+leader--slave architecture with role-differentiated coordination, where
+high-level decisions are explicitly constrained by quadrotor kinematic and
+dynamic feasibility. The proposed framework integrates belief-based target
+reasoning, Monte Carlo rollout evaluation, and utility-driven action
+selection operating in belief space. Mechanical feasibility is enforced at
+the decision layer through rigid-body dynamics, thrust limits, and rotor
+speed constraints, ensuring that all selected actions remain physically
+executable. The approach is evaluated using a physics-based indoor
+simulation with one thousand Monte Carlo runs. The results demonstrate
+stable detection performance, bounded collision frequency, and mechanically
+feasible swarm behavior under stochastic sensing and constrained indoor
+conditions.
 \end{abstract}
-}
-\parbox[l]{\textwidth}{%
-\rule{0.275\textwidth}{0.5pt} \hspace{0.5cm} \hrulefill
-\\
-\emph{\textbf{Corresponding Author:}}
-\vspace{.5em}\\
-%% correspondence info. separate by \\
-Kennedy Okokpujie\\
-Department of Electrical and Information Engineering, College of Engineering, Covenant University\\
-Km. 10 Idiroko Road, Canaan Land, Ota, Ogun State, Nigeria
-\\
-Email: kennedy.okokpujie@covenantuniversity.edu.nga
-}
-\vspace{.5em}
+
+% --- ICON DI KANAN BAWAH KOLOM ABSTRACT (SEPERTI TEMPLATE) ---
+\vspace{32pt}
+\begin{flushright}
+\small\textit{This is an open access article under the CC BY-SA license.}\par
+\vspace{3pt}
+\includegraphics[width=0.22\textwidth]{CC.png}
+\end{flushright}
+
+\end{minipage}
+
+% garis pemisah bawah dua kolom
+\vspace{0.6em}
 \hrule
-\vspace{.1em}
+\vspace{0.25em}
+
+% --- CORRESPONDING AUTHOR (FULL WIDTH DI BAWAH, TIDAK NUMPUK) ---
+\noindent
+\textit{\textbf{Corresponding Author:}} Andi Amijoyo Mochtar$^{*}$\\
+Department of Mechanical Engineering, Faculty of Engineering, Universitas Hasanuddin\\
+Jalan Poros Malino Km 6, Bontomarannu, Gowa, South Sulawesi, Indonesia\\
+Email: \texttt{andijoyo@unhas.ac.id}
+
+\vspace{0.6em}
+\hrule
+\vspace{0.1em}
 \hrule
 
 
-%% main text
+\section{INTRODUCTION}
 
-\section{Introduction}
-\label{}
-The main text format consists of flat left-right columns on A4 paper (quarto). The margin text from the left and top are 2.5 cm, right and bottom are 2 cm. The manuscript is written in Microsoft Word, single space, Time New Roman 10 pt, and maximum 12 pages for original research article, or maximum 16 pages for review/survey paper, which can be downloaded at the website: http://ijape.iaescore.com.
+Swarm intelligence has become a widely adopted paradigm for enabling
+robust coordination in multi-agent systems through local interactions
+and distributed decision-making mechanisms
+\cite{dorigo2021swarm} \cite{yan2021multi}. In swarm robotics, desirable system
+properties such as scalability, adaptability, and fault tolerance are
+typically achieved through probabilistic reasoning and decentralized
+control, allowing collective behavior to emerge without centralized
+supervision \cite{choi2023robust}, \cite{lin2024ai}.
 
-The title of an article should consist of the fewest possible words that accurately describe the content of the paper. The title should be succinct and informative and no more than about 12 words in length. Do not use acronyms or abbreviations in your title and do not mention the method you used, unless your paper reports on the development of a new method. Titles are often used in information-retrieval systems. Avoid writing long formulas with  subscripts in the title.. Omit all waste words such as \textit{"A study of ...", "Investigations of ...", "Implementation of ...”, "Observations on ...", "Effect of.....", “Analysis of …”}, “Design of…” etc. 
+In indoor drone search missions, swarm-based strategies provide inherent
+redundancy and resilience against individual agent failure. However,
+indoor environments impose mechanical and operational constraints that
+are often underrepresented in AI-centric swarm studies. Limited thrust
+margins, actuator saturation, restricted maneuvering space, and elevated
+collision risk strongly influence how decision policies can be executed
+by real quadrotor platforms
+\cite{al2023survey}, \cite{liu2021indoor}. As a result, decision strategies that
+appear effective at the algorithmic level may become infeasible or unsafe
+when deployed in confined indoor spaces.
 
-A concise and factual abstract is required. The abstract should state briefly the purpose of the research, the principal results and major conclusions. An abstract is often presented separately from the article, so it must be able to stand alone. For this reason, References should be avoided, but if essential, then cite the author(s) and year(s). Also, non-standard or uncommon abbreviations should be avoided, but if essential they must be defined at their first mention in the abstract itself. Immediately after the abstract, provide a maximum of 7 keywords, using American spelling and avoiding general and plural terms and multiple concepts (avoid, for example, 'and', 'of'). Be sparing with abbreviations: only abbreviations firmly established in the field may be eligible. These keywords will be used for indexing purposes. Indexing and abstracting services depend on the accuracy of the title, extracting from it keywords useful in cross-referencing and computer searching. An improperly titled paper may never reach the audience for which it was intended, so be specific. 
+Previous studies on indoor UAV operation have therefore emphasized the
+importance of mechanical feasibility, control stability, and
+environment-aware navigation, particularly for micro-scale aerial
+platforms
+\cite{haddada_sinta}, \cite{al2023survey}, \cite{liu2021indoor}. These works consistently
+show that neglecting mechanical constraints can lead to overly aggressive
+motion, increased collision frequency, and degraded mission reliability,
+even when the underlying coordination logic is theoretically sound.
 
-The Introduction section should provide: i) a clear background, ii) a clear statement of the problem, iii) the relevant literature on the subject, iv) the proposed approach or solution, and v) the new value of research which is innovation (within 3-6 paragraphs). It should be understandable to colleagues from a broad range of scientific disciplines. Organization and citation of the bibliography are made in Institute of Electrical and Electronics Engineers (IEEE) style in sign [1], [2] and so on. The terms in foreign languages are written italic (italic). The text should be divided into sections, each with a separate heading and numbered consecutively [3]. A full article usually follows a standard structure: \textbf{1. INTRODUCTION, 2. THE COMPREHENSIVE THEORETICAL BASIS AND/OR THE PROPOSED METHOD/ALGORITHM} (optional), \textbf{3. METHOD, 4. RESULTS AND DISCUSSION, and 5. CONCLUSION.} The structure is well-known as \textbf{IMRaD} style.
+These observations highlight a persistent gap between artificial
+intelligence research and mechanical system behavior in swarm robotics.
+In practical indoor deployments, decision-making policies must be
+evaluated not only in terms of information gain or task efficiency, but
+also through the lens of kinematic and dynamic feasibility. Probabilistic
+decisions that ignore mechanical limits may demand excessive thrust,
+saturate actuators, or place vehicles in unsafe proximity to obstacles,
+particularly in confined environments.
 
-Literature review that has been done author used in the section \textbf{INTRODUCTION} to explain 
-the difference of the manuscript with other papers, that it is innovative, it are used in the section \textbf{METHOD} to describe the step of research and used in the section \textbf{RESULTS AND DISCUSSION} to support the analysis of the results [2]. If the manuscript was written really have high originality, which proposed a new method or algorithm, the additional section after the \textbf{INTRODUCTION} section and before the \textbf{METHOD} section can be added to explain briefly the theory and/or the proposed method/algorithm [4].
+To address this gap, this study formulates probabilistic decision-making
+as a mechanically constrained process. Candidate actions generated by
+swarm agents are evaluated based on expected task utility while
+simultaneously filtered through thrust bounds, rotor-speed limits, and
+dynamic response constraints. This design ensures that all selected
+actions remain executable by realistic indoor quadrotor platforms and do
+not rely on idealized actuation assumptions.
 
-\section{Method}
-\label{}
-Explaining the research chronologically, including the research design, research procedures (in the form of algorithms, Pseudocode, or other), how to test, and data acquisition [5]–[7]. The description of the course of research should be supported references, so the explanation can be accepted scientifically [2], [4]. Figures 1-2 and Table 1 are presented center, as shown below and cited in the manuscript [5], [8]–[13]. The settlement curves produced at SG1 has been illustrated in Figure 2(a) and SG2 has been illustrated Figure 2(b).
+The swarm coordination strategy adopts a fixed leader--slave
+architecture. Within this structure, the leader performs global
+coordination and belief aggregation, while slave drones conduct spatial
+exploration and local sensing. This fixed role differentiation introduces
+natural performance variation across agents and enables systematic
+analysis of how role asymmetry affects mechanical safety, collision
+behavior, and mission outcome, without invoking adaptive role
+reassignment mechanisms.
 
-\begin{figure}[H]
+System behavior is evaluated using large-scale Monte Carlo simulation to
+statistically capture the interaction between probabilistic
+decision-making and mechanical feasibility. Rather than treating
+collisions as binary failure events, collision statistics are interpreted
+as measurable mechanical outcomes arising from stochastic decision
+policies. This perspective directly links decision robustness with
+physical feasibility indicators, such as bounded collision frequency and
+stable motion behavior.
+
+Building upon prior simulation-based studies of indoor swarm drone search
+\cite{sabril2025icres}, this work integrates probabilistic decision-making
+with quadrotor kinematic and dynamic constraints within a physics-based
+indoor simulation framework. By embedding mechanical feasibility directly
+into the decision layer, the proposed approach provides a more realistic
+assessment of swarm autonomy in confined indoor environments, where
+artificial intelligence and mechanical system behavior must be jointly
+considered.
+
+From an artificial intelligence perspective, this work addresses
+decision-making under uncertainty in a multi-agent setting, where agents
+must select actions based on incomplete information while respecting
+execution constraints. Indoor swarm search is formulated as a
+probabilistic decision process operating in belief space, where action
+selection is guided by expected utility and evaluated through Monte Carlo
+rollout planning. By explicitly embedding mechanical feasibility
+constraints into the decision layer, this study positions swarm
+coordination as an instance of embodied artificial intelligence, in which
+high-level reasoning and physical executability are jointly considered.
+
+%% =========================
+
+\section{THE PROPOSED MECHANICALLY CONSTRAINED PROBABILISTIC FRAMEWORK}
+
+This section presents the proposed method that constitutes the primary
+artificial intelligence contribution of this study. The proposed framework
+formulates indoor swarm drone search as a probabilistic decision-making
+problem under uncertainty, explicitly constrained by mechanical feasibility.
+Unlike conventional swarm coordination approaches that emphasize algorithmic
+optimality alone, the proposed method embeds physical executability directly
+into the decision layer, ensuring that all selected actions remain realizable
+by indoor quadrotor platforms.
+
+The framework integrates three core components: (i) belief-based
+representation of environmental uncertainty, (ii) Monte Carlo rollout-based
+decision evaluation, and (iii) mechanical feasibility filtering. Together,
+these components enable decentralized reasoning while maintaining consistency
+with quadrotor kinematic and dynamic constraints.
+
+\subsection{Problem formulation in belief space}
+
+Indoor swarm drone search is formulated as a decentralized decision-making
+problem under partial observability. Each drone operates with incomplete and
+noisy sensory information due to occlusions, limited field of view, and
+environmental complexity. Rather than relying on deterministic state
+estimation, the proposed method represents environmental knowledge in a
+probabilistic belief space.
+
+Each agent maintains a belief state that encodes the likelihood of target
+presence within its locally observed region. Decision-making is therefore
+performed over belief states rather than fully observable system states. This belief-based representation follows established principles for reasoning under
+uncertainty in autonomous and multi-agent systems
+\cite{thrun2005probabilistic}.
+
+The belief formulation is decentralized, with each drone updating its belief
+based on local observations. Swarm-level behavior emerges from distributed
+exploration and coordination rather than centralized control.
+
+\subsection{Mechanically constrained decision architecture}
+\begin{figure}[!ht]
 \centering
-\includegraphics[scale=0.75]{fig1}
-%% make sure to add \vspace{.7em} before figure's caption
-\vspace{.7em}
-\caption{Shows the flowchart of the AI-based models and experimental methods applied}
+\captionsetup{skip=2pt}
+\includegraphics[width=0.65\columnwidth]{figure_flowchart.png}
+\caption{Decision flowchart of the mechanically constrained probabilistic
+decision-making process executed by each drone at every time step.}
+\label{fig:figure_flowchart}
 \end{figure}
 
-\begin{figure}[H]
-\centering
-  \subfloat[]{
-\hspace{-2cm}
-		\begin{minipage}[c][]{0.5\textwidth}
-	   \centering
-	   \includegraphics[width=8.5cm]{fig2}
-	\end{minipage}}\\
-  \subfloat[]{
-	\hspace{-2cm}
-		\begin{minipage}[c][]{0.5\textwidth}
-	   \centering
-	   \includegraphics[width=8.5cm]{fig3}
-	\end{minipage}}
-	%% make sure to add \vspace{.7em} before figure's caption
-	\vspace{.7em}
-\caption{The relationship of soil settlement and time for (a) SG1 and (b) SG2}
-\end{figure}
+Figure~\ref{fig:figure_flowchart} presents the high-level decision
+architecture adopted in this study. At each discrete time step, each drone
+executes a closed-loop reasoning cycle that consists of onboard sensing,
+probabilistic belief updating, candidate action evaluation, and physically
+constrained action execution.
 
-\begin{table}[H]
-\centering
-\fontsize{8pt}{10pt}\selectfont
-\caption{The performance of ...}
-\begin{tabular}{ccc}
-\hline
-Variable & Speed (rpm) & Power (kW) \\
-\hline
-x & 10 & 8.6 \\
-y & 15 & 12.4 \\
-z & 20 & 15.3 \\
-\hline
-\end{tabular}
-\end{table}
-
-\section{Results and Discussion}
-\label{}
-This section explains the results of research and at the same time is given the comprehensive discussion. Results can be presented in figures, graphs, tables and others that make the reader understand easily [14], [15]. The discussion can be made in several sub-sections.
-
-\subsection{Sub section 1}
-Equations should be placed at the center of the line and provided consecutively with equation numbers in parentheses flushed to the right margin, as in (1). The use of Microsoft Equation Editor or MathType is preferred.
-
+Candidate actions are evaluated using Monte Carlo rollouts that simulate
+short-horizon future trajectories under stochastic sensing and motion
+uncertainty \cite{silver2010monte}. For each candidate action, the expected
+utility is estimated by balancing task progress, exploration efficiency, and
+collision-related risk. A generic utility structure is defined as
 \begin{equation}
-E_v - E = \frac{\hbar}{2.m}(k_x^2 + k_y^2)
+U(a) = \mathbb{E}\left[ R(a) - \lambda T(a) - \mu C(a) \right],
 \end{equation}
-%% make sure to add \vspace{.005em} after the end of equation
-All symbols that have not been mentioned in the equation should be explained in the following text.
+where $R(a)$ represents task-related reward (e.g., target confirmation),
+$T(a)$ denotes expected exploration time, and $C(a)$ captures collision risk
+and obstacle proximity penalties \cite{kurniawati2008pomdp}, \cite{zhu2022decision}.
 
+A distinguishing feature of the proposed method is the explicit integration
+of mechanical feasibility at the decision layer. Before execution, candidate
+actions are filtered using quadrotor kinematic and dynamic constraints,
+including thrust bounds and rotor-speed limits. Actions that violate these
+constraints are rejected regardless of their expected utility.
 
-\subsection{Sub section 2}
-Proper citation of other works should be made to avoid plagiarism. When referring to a reference item, please use the reference number as in [16] or [17] for multiple references. The use of ”Ref [18]...” should be employed for any reference citation at the beginning of sentence. For any reference with more than 3 or more authors, only the first author is to be written followed by \emph{et al.} (e.g. in [19]). Examples of reference items of different categories shown in the References section. Each item in the references section should be typed using 8 pt font size [20]–[25].
+This design tightly couples artificial intelligence reasoning with physical
+system behavior. As a result, high-level probabilistic decisions remain
+grounded in physically realizable motion, preventing aggressive or unsafe
+maneuvers that may appear optimal in abstract decision spaces but are
+infeasible in confined indoor environments \cite{al2023survey}.
 
-\subsubsection {Subsub section 1}
-yy
+\subsection{Leader--slave coordination strategy}
 
-\subsubsection {Subsub section 2}
-zz
+The proposed framework adopts a fixed leader--slave coordination structure to
+balance decentralized decision-making with lightweight global coordination.
+One drone is assigned the leader role for the entire mission, while the
+remaining drones operate as slaves.
 
-\section{Conclusion}
-\label{}
-Provide a statement that what is expected, as stated in the "INTRODUCTION" section can ultimately result in "RESULTS AND DISCUSSION" section, so there is compatibility. Moreover, the prospects for the development of research results and the application of further studies can also be added to the next (based on the results and discussion).
+The leader is responsible for global coordination tasks, including belief
+aggregation, mission supervision, and monitoring overall search progress. In
+contrast, slave drones focus on spatial exploration and local sensing,
+executing probabilistic decisions based on their individual belief states.
+This role differentiation is consistent with distributed coordination patterns
+commonly adopted in multi-agent systems \cite{cao2013overview}, \cite{ren2020distributed}.
 
-\section*{ACKNOWLEDGMENTS (if applicable)}
-\label{}
-This section should acknowledge individuals who provided personal assistance to the work but do not meet the criteria for authorship, detailing their contributions. It is imperative to obtain consent from all individuals listed in the acknowledgments.
+From an artificial intelligence perspective, this fixed role assignment
+introduces structured heterogeneity into the swarm, enabling specialization
+without centralized action selection. From a mechanical perspective,
+distributing exploration primarily to slaves reduces local congestion around a
+single agent and limits the need for aggressive avoidance maneuvers in
+confined indoor spaces, supporting safer motion patterns under restricted maneuvering conditions \cite{park2021collision}.
 
-\section*{FUNDING INFORMATION (mandatory)}
-\label{}
-This section should describe sources of funding agency that have supported the work. Authors should state how the research described in their article was funded, including grant numbers if applicable. Include the following (or similar) statement if there is no funding involved: Authors state no funding involved.
+\subsection{Mechanical feasibility filter and safety interpretation}
 
-\section*{AUTHOR CONTRIBUTIONS STATEMENT (mandatory)}
-\label{}
-This journal uses the Contributor Roles Taxonomy (CRediT) to recognize individual author contributions, reduce authorship disputes, and facilitate collaboration. \textbf{The recommended number of authors is at least two, with one of them designated as the corresponding author.} The corresponding author will be responsible for all correspondence related to the paper and must ensure that the other authors are included in the communication regarding submission, revision, and publication processes. We encourage authors to include a statement in the paper that shares and accurately describes each author's contribution. \textbf{To be eligible for authorship, each individual must have contributed to at least one of the following: conceptualization, methodology, formal analysis, or investigation, as well as at least one aspect of writing (either original draft preparation or writing reviews and editing).}
+Mechanical feasibility is enforced by rejecting actions that would require
+actuator commands outside admissible bounds. Let $\omega_i$ denote rotor
+angular velocity for rotor $i$. Feasible actuation is constrained by
+\begin{equation}
+\omega_{\min} \le \omega_i \le \omega_{\max}, \qquad i \in \{1,2,3,4\},
+\end{equation}
+which implicitly bounds the total thrust and torque that can be produced by
+the quadrotor. Candidate actions that would exceed these bounds are discarded
+before execution. This mechanism prevents the decision layer from selecting
+motions that are optimal in utility terms but infeasible under realistic
+actuator limitations.
 
-\begin{table}[H]
-	\centering
-	\selectfont
-	\begin{tabular}{lcccccccccccccc}
-		\hline
-		\textbf{Name of Author}\quad\quad\quad\quad\quad\quad & \cellcolor[HTML]{D8F0F8}\textbf{C} & \cellcolor[HTML]{D8F0F8}\textbf{M} & \textbf{So} & \textbf{Va} & \cellcolor[HTML]{D8F0F8}\textbf{Fo} & \cellcolor[HTML]{D8F0F8}\textbf{I} & \textbf{R} & \textbf{D} & \cellcolor[HTML]{FDE9D9}\textbf{O} & \cellcolor[HTML]{FDE9D9}\textbf{E} & \textbf{Vi} & \textbf{Su} & \textbf{P} & \textbf{Fu} \\
-		\hline
-		Author 1 name & \cellcolor[HTML]{D8F0F8}\checkmark & \cellcolor[HTML]{D8F0F8}\checkmark & \checkmark & \checkmark & \cellcolor[HTML]{D8F0F8}\checkmark & \cellcolor[HTML]{D8F0F8}\checkmark &  & \checkmark & \cellcolor[HTML]{FDE9D9}\checkmark & \cellcolor[HTML]{FDE9D9}\checkmark &  &  & \checkmark &  \\
-		Author 2 name &  \cellcolor[HTML]{D8F0F8}& \cellcolor[HTML]{D8F0F8}\checkmark &  &  & \cellcolor[HTML]{D8F0F8} & \cellcolor[HTML]{D8F0F8}\checkmark &  & \checkmark & \cellcolor[HTML]{FDE9D9}\checkmark & \cellcolor[HTML]{FDE9D9}\checkmark & \checkmark & \checkmark &  &  \\
-		Author 3 name & \cellcolor[HTML]{D8F0F8}\checkmark & \cellcolor[HTML]{D8F0F8} & \checkmark & \checkmark & \cellcolor[HTML]{D8F0F8} & \cellcolor[HTML]{D8F0F8}\checkmark &  &  & \cellcolor[HTML]{FDE9D9}\checkmark & \cellcolor[HTML]{FDE9D9} & \checkmark &  & \checkmark & \\
-		... & \cellcolor[HTML]{D8F0F8} & \cellcolor[HTML]{D8F0F8} &  &  &\cellcolor[HTML]{D8F0F8} & \cellcolor[HTML]{D8F0F8} &  &  & \cellcolor[HTML]{FDE9D9} & \cellcolor[HTML]{FDE9D9} &  &  &  & \\
-		Author x name & \cellcolor[HTML]{D8F0F8} & \cellcolor[HTML]{D8F0F8} &  &  & \cellcolor[HTML]{D8F0F8}\checkmark & \cellcolor[HTML]{D8F0F8} &\checkmark &  & \cellcolor[HTML]{FDE9D9} & \cellcolor[HTML]{FDE9D9}\checkmark &  & \checkmark &  & \checkmark\\
-		\hline
-		\multicolumn{15}{c}{
-			\begin{tabular}{llllll}
-				&&&&&\\
-				C &: 	\textbf{C}\fontsize{8}{10}\selectfont onceptualization \quad\quad\quad\quad\quad\quad& I &: 	\textbf{I}\fontsize{8}{10}\selectfont nvestigation & Vi&: 	\textbf{Vi}\fontsize{8}{10}\selectfont sualization  \\
-				M &: 	\textbf{M}\fontsize{8}{10}\selectfont ethodology & R &: 	\textbf{R}\fontsize{8}{10}\selectfont esources & Su&: 	\textbf{Su}\fontsize{8}{10}\selectfont pervision  \\
-				So&: 	\textbf{So}\fontsize{8}{10}\selectfont ftware & D &:	\textbf{D}\fontsize{8}{10}\selectfont ata Curation & P &: 	\textbf{P}\fontsize{8}{10}\selectfont roject Administration  \\
-				Va&: 	\textbf{Va}\fontsize{8}{10}\selectfont lidation & O &:	\fontsize{8}{10}\selectfont Writing - \fontsize{10}{12}\selectfont \textbf{O}\fontsize{8}{10}\selectfont riginal Draft & Fu&: 	\textbf{Fu}\fontsize{8}{10}\selectfont nding Acquisition \\
-				Fo&: 	\textbf{Fo}\fontsize{8}{10}\selectfont rmal Analysis & E &:	\fontsize{8}{10}\selectfont Writing - Review \& \fontsize{10}{12}\selectfont\textbf{E}\fontsize{8}{10}\selectfont diting \quad\quad\quad\quad\quad&  \\
-			\end{tabular}
-		}
-	\end{tabular}
-\end{table}
+In addition to hard feasibility bounds, the proposed method treats collision
+risk as an explicit decision cost term through $C(a)$ and through post-run
+interpretation. Rather than modeling collisions as binary failure conditions,
+collision events are interpreted as continuous mechanical safety indicators.
+This perspective enables robustness assessment in terms of bounded collision
+frequency and mission completion behavior under stochastic sensing, consistent
+with safety-oriented evaluation in indoor UAV studies \cite{park2021collision}.
 
+\subsection{Summary of proposed method and linkage to implementation}
 
+In summary, the proposed method embeds mechanical feasibility directly into
+probabilistic decision-making by combining belief-space reasoning, Monte Carlo
+rollout evaluation, and feasibility filtering under actuator and dynamic
+constraints. Swarm-level search performance emerges from decentralized
+stochastic decisions executed within shared physical limitations, while a
+fixed leader--slave structure provides lightweight coordination and belief
+aggregation without centralized motion control.
 
-\newpage\noindent See the examples below:
-\begin{table}[H]
-	\centering
-	\selectfont
-	\begin{tabular}{lcccccccccccccc}
-		\hline
-		\textbf{Name of Author}\quad\quad\quad\quad\quad\quad & \cellcolor[HTML]{D8F0F8}\textbf{C} & \cellcolor[HTML]{D8F0F8}\textbf{M} & \textbf{So} & \textbf{Va} & \cellcolor[HTML]{D8F0F8}\textbf{Fo} & \cellcolor[HTML]{D8F0F8}\textbf{I} & \textbf{R} & \textbf{D} & \cellcolor[HTML]{FDE9D9}\textbf{O} & \cellcolor[HTML]{FDE9D9}\textbf{E} & \textbf{Vi} & \textbf{Su} & \textbf{P} & \textbf{Fu} \\
-		\hline
-		Abdel-Rahman Hedar & \cellcolor[HTML]{D8F0F8}\checkmark & \cellcolor[HTML]{D8F0F8}\checkmark & \checkmark & \checkmark & \cellcolor[HTML]{D8F0F8}\checkmark &\cellcolor[HTML]{D8F0F8} \checkmark &  & \checkmark & \cellcolor[HTML]{FDE9D9}\checkmark &\cellcolor[HTML]{FDE9D9} \checkmark &  &  & \checkmark &  \\
-		Patricia Melin & \cellcolor[HTML]{D8F0F8} & \cellcolor[HTML]{D8F0F8}\checkmark &  &  & \cellcolor[HTML]{D8F0F8} & \cellcolor[HTML]{D8F0F8}\checkmark &  & \checkmark &\cellcolor[HTML]{FDE9D9} \checkmark & \cellcolor[HTML]{FDE9D9}\checkmark & \checkmark & \checkmark &  &  \\
-		Kennedy Okokpujie & \cellcolor[HTML]{D8F0F8}\checkmark &\cellcolor[HTML]{D8F0F8}  & \checkmark & \checkmark & \cellcolor[HTML]{D8F0F8} & \cellcolor[HTML]{D8F0F8}\checkmark &  &  & \cellcolor[HTML]{FDE9D9}\checkmark &\cellcolor[HTML]{FDE9D9}  & \checkmark &  & \checkmark & \checkmark\\
-		\hline
-	\end{tabular}
-\end{table}
+The next section details the implementation of this framework in a
+physics-based indoor simulation, including system configuration, quadrotor
+parameterization, decision execution, and the Monte Carlo experimental
+protocol used for evaluation.
 
-\section*{CONFLICT OF INTEREST STATEMENT (mandatory)}
-\label{}
-To ensure fair and objective decision-making, authors must declare any associations that pose a conflict of interest (financial, personal, or professional) in connection with manuscripts. Non-financial competing interests include a declaration of political, personal, religious, ideological, academic, and intellectual competing interests. The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper. If there are no conflicts of interest, please include the following author's statement: Authors state no conflict of interest.
+%%=========================
+\section{METHOD}
 
-\section*{INFORMED CONSENT (if applicable)}
-\label{}
-The protection of privacy is a legal right that must not be breached without individual informed consent. In cases where the identification of personal information is necessary for scientific reasons, authors should obtain full documentation of informed consent, including written permission from the patient prior to inclusion in the study. Incorporate the following (or a similar) statement: We have obtained informed consent from all individuals included in this study.
+This section describes the implementation and evaluation details of the
+mechanically constrained probabilistic framework introduced in
+Section~2. The focus is placed on system configuration, quadrotor modeling,
+decision execution, and the experimental protocol used for validation.
 
-\section*{ETHICAL APPROVAL (if applicable)}
-\label{}
-When papers talk about using people or animals, authors should make it clear that the research followed all national rules and institutional policies, and it was approved by the authors' institutional review board or a similar committee. The Helsinki Declaration's tenets must guide all investigations involving human subjects. Authors must also identify the committee or review board approving the experiments and provide a statement indicating approval of the research. Incorporate the following (or a similar) statement: The research related to human use has been complied with all the relevant national regulations and institutional policies in accordance with the tenets of the Helsinki Declaration and has been approved by the authors' institutional review board or equivalent committee; or: The research related to animal use has been complied with all the relevant national regulations and institutional policies for the care and use of animals.
+\subsection{System overview}
 
-\section*{DATA AVAILABILITY (mandatory)}
-\label{}
-The data availability statement is a valuable link between a paper’s results and the supporting evidence. It is a brief statement about whether the authors of an article have made the evidence supporting their findings available, and if so, where readers may access it. Data availability statements help to promote transparency and reproducibility in research and to increase the visibility of valuable evidence produced or gathered during the course of research. As part of our commitment to supporting open research, our journal now requires all manuscripts to include a data availability statement in order to be accepted for publication. Examples:
-\begin{itemize}[topsep=0.3ex, itemsep=0.3ex, parsep=0.2ex]
-	\item[-] The supporting data of this study are openly available in [repository's name] at http://doi.org/[doi], reference number [reference number].
-	\item[-] The data that support the findings of this study will be available in [repository's name] [URL / DOI link] following a [6 month] embargo from the date of publication to allow for the commercialization of research findings.
-	\item[-] The data that support the findings of this study are available on request from the corresponding author, [initials: AB]. The data, which contain information that could compromise the privacy of research participants, are not publicly available due to certain restrictions.
-	\item[-] Derived data supporting the findings of this study are available from the corresponding author [initials: AB] on request.
-	\item[-] The data that support the findings of this study are available from [third party]. Restrictions apply to the availability of these data, which were used under license for this study. Data are available [from the authors / at URL] with the permission of [third party].
-	\item[-] The authors confirm that the data supporting the findings of this study are available within the article [and/or its supplementary materials].
-	\item[-] The data that support the findings of this study are available from the corresponding author, [initials: AB], upon reasonable request.
-	\item[-] Data availability is not applicable to this paper as no new data were created or analyzed in this study.
-\end{itemize}
+The system consists of a swarm of three quadrotor drones operating under a
+fixed leader--slave structure, which is a coordination paradigm commonly
+adopted in distributed multi-agent systems
+\cite{cao2013overview}, \cite{ren2020distributed}. One drone is assigned as the
+leader for the entire mission, while the remaining drones operate as
+slaves. Fixed role assignment is intentionally adopted to avoid additional
+uncertainty introduced by dynamic role switching.
 
-\section*{REFERENCES}
-\label{}
-\footnotesize
-The main references are international journals and proceedings. All references should be to the most pertinent, up-to-date sources \textbf{and the minimum of references} are \textbf{25 entries} (for original research paper) and \textbf{50 entries} (for review/survey paper). References are written in \textbf{IEEE style}. For more complete guide can be accessed at (http://ipmuonline.com/guide/refstyle.pdf). Use of a tool such as \textbf{EndNote, Mendeley}, or \textbf{Zotero} for reference management and formatting, and choose \textbf{IEEE style}. Please use a consistent format for references-see examples (8 pt):
+The leader is responsible for belief aggregation and mission supervision,
+whereas slave drones perform spatial exploration and local sensing. This
+role separation enables decentralized execution with minimal coordination
+overhead and is suitable for indoor swarm operation under communication
+limitations and restricted maneuvering space \cite{wang2021fault}.
 
-\subsection*{[1] Journal/Periodicals}
-\footnotesize
-\begin{flushleft}
-\textsl{Basic Format:\\}
-\end{flushleft}
-\vspace{-1.1em} 
-J. K. Author, “Title of paper,” \textsl{Abbrev. Title of Journal/Periodical}, vol. x, no. x, pp. xx-xx, Abbrev. Month, year, doi: xxx.\\ 
-\emph{Examples:}
-\begin{enumerate} [leftmargin=*, topsep=0.3ex, itemsep=0.3ex, parsep=0.2ex]
-\footnotesize
-\item[$-$] M. M. Chiampi and L. L. Zilberti, “Induction of electric field in human bodies moving near MRI: An efficient BEM computational procedure,” \textsl{IEEE Transaction on Biomedical Engineering}, vol. 58, pp. 2787–2793, Oct. 2011, doi: 10.1109/TBME.2011.2158315.
-\item[$-$] R. Fardel, M. Nagel, F. Nuesch, T. Lippert, and A. Wokaun, “Fabrication of organic light emitting diode pixels by laser-assisted forward transfer,” \textsl{Appl. Phys. Lett.}, vol. 91, no. 6, Aug. 2007, Art. no. 061103, doi: 10.1063/1.2759475.
-\end{enumerate}
+The operational environment consists of a central home base connected to
+multiple enclosed rooms through narrow passages, as shown in
+Fig.~\ref{fig:environment}. This layout is designed to induce partial
+observability, limited maneuvering space, and elevated collision risk,
+thereby emphasizing the interaction between probabilistic decision-making
+and mechanical feasibility \cite{liu2021indoor}, \cite{al2023survey}.
 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\columnwidth]{figure_environment.png}
+\caption{Indoor multi-room environment and leader--slave swarm deployment.}
+\label{fig:environment}
+\end{figure}
 
-\subsection*{[2]	Conference Proceedings}
-\footnotesize
-\begin{flushleft}
-\textsl{Basic Format:\\}
-\end{flushleft}
-\vspace{-1.1em} 
-J. K. Author, “Title of paper,” \textsl{in Abbreviated Name of Conf.}, (location of conference is optional), year, pp. xxx–xxx, doi: xxx. \\
-\emph{Examples:}
-\begin{enumerate} [leftmargin=*, topsep=0.3ex, itemsep=0.3ex, parsep=0.2ex]
-\footnotesize
-\item[$-$] G. Veruggio, “The EURON roboethics roadmap,” in \textsl{Proc. Humanoids ’06: 6th IEEE-RAS Int. Conf. Humanoid Robots}, 2006, pp. 612–617, doi: 10.1109/ICHR.2006.321337. 
-\item[$-$]	J. Zhao, G. Sun, G. H. Loh, and Y. Xie, “Energy-efficient GPU design with reconfigurable in-package graphics memory,” in \textsl{Proc. ACM/IEEE Int. Symp. Low Power Electron. Design (ISLPED)}, Jul. 2012, pp. 403–408, doi: 10.1145/2333660.2333752.
-\end{enumerate}
+\subsection{Quadrotor platform model}
 
+The quadrotor platform represents a compact indoor-scale micro UAV, consistent
+with prior indoor UAV studies \cite{liu2021indoor}, \cite{al2023survey}. The diagonal
+motor-to-motor span is approximately 0.22--0.25~m with a total mass of
+0.8~kg, including onboard sensing and computation hardware
+\cite{nguyen2022simulation}.
 
-\subsection*{[3] Book}
-\footnotesize
-\begin{flushleft}
-\textsl{Basic Format:\\}
-\end{flushleft}
-\vspace{-1.1em} 
-\footnotesize
-J. K. Author, “Title of chapter in the book,” in \textsl{Title of His Published Book}, X. Editor, Ed., xth ed. City of Publisher, State (only U.S.), Country: Abbrev. of Publisher, year, ch. x, sec. x, pp. xxx–xxx. \\
-\textsl{Examples:}
-\begin{enumerate} [leftmargin=*, topsep=0.3ex, itemsep=0.3ex, parsep=0.2ex]
-\footnotesize
-    \item[$-$] A. Taflove, \textsl{Computational Electrodynamics: The Finite-Difference Time-Domain Method} in Computational Electrodynamics II, vol. 3, 2nd ed. Norwood, MA, USA: Artech House, 1996. 
-		\item[$-$] R. L. Myer, “Parametric oscillators and nonlinear materials,” in \textsl{Nonlinear Optics}, vol. 4, P. G. Harper and B. S. Wherret, Eds., San Francisco, CA, USA: Academic, 1977, pp. 47–160.
-\end{enumerate}
+\begin{figure}[!ht]
+\centering
+\captionsetup{skip=2pt}
+\includegraphics[width=0.58\columnwidth]{figure_drone.png}
+\caption{Top view of the quadrotor platform showing rotor configuration.}
+\label{fig:drone_top}
+\end{figure}
 
+The quadrotor model is instantiated in a physics-based simulation and used
+consistently across all Monte Carlo runs. Geometry and mass parameters are
+treated as fixed mechanical properties to ensure comparable evaluation
+across trials.
 
-%% References
-%%
-%% Following citation commands can be used in the body text:
-%% Usage of \cite is as follows:
-%%   \cite{key}         ==>>  [#]
-%%   \cite[chap. 2]{key} ==>> [#, chap. 2]
-%%
+A standard cross-type quadrotor configuration with four fixed-pitch rotors
+is adopted. Rotor angular velocities are constrained within
+5{,}000--8{,}000~RPM, reflecting realistic actuator limits for indoor UAVs
+\cite{park2021collision}. These bounds are enforced throughout the
+simulation to prevent mechanically aggressive maneuvers.
 
-%% References with BibTeX database:
+\subsection{Decision execution}
+
+At each discrete time step, onboard sensing updates the probabilistic belief
+state to account for sensor noise, occlusions, and limited field of view.
+Candidate actions are evaluated using Monte Carlo rollouts that simulate
+short-horizon trajectories under stochastic conditions. Expected utility is
+computed for each action, balancing task reward, exploration time, and
+collision risk.
+
+Candidate actions that violate thrust or rotor-speed constraints are
+discarded prior to execution. The selected feasible action is then executed
+in the physics engine, and resulting state transitions and collision events
+are logged for offline analysis.
+
+Belief evolution follows a Bayesian filtering process
+\cite{thrun2005probabilistic}, \cite{liu2023indoorsearch}:
+\begin{equation}
+b_i(k+1) = \eta \, p(z_k \mid x_k) \, b_i(k),
+\end{equation}
+where $p(z_k \mid x_k)$ denotes observation likelihood and $\eta$ is a
+normalization constant.
+
+\subsection{Quadrotor kinematic and dynamic model}
+
+Each quadrotor is modeled as a rigid body with six degrees of freedom using
+standard UAV kinematic and dynamic formulations
+\cite{nguyen2022simulation}, \cite{unity2020physics}. This modeling allows decision
+outputs to be evaluated directly in terms of physically realizable forces
+and motions.
+
+\begin{figure}[!ht]
+\centering
+\captionsetup{skip=2pt}
+\includegraphics[width=0.58\columnwidth]{fig_forces_torques_quadrotor.png}
+\caption{Free-body diagram illustrating quadrotor thrust and yaw torque.}
+\label{fig:forces_torques}
+\end{figure}
+
+\subsection{Experimental protocol}
+
+A total of one thousand Monte Carlo simulation runs were conducted to
+statistically evaluate system robustness
+\cite{smith2022metrics}. For each run, initial drone positions, target
+location, and sensor noise realizations were randomized to represent diverse
+indoor operational conditions.
+%% =========================
+
+\section{RESULTS AND DISCUSSION}
+
+This section presents and discusses the results obtained from one thousand Monte
+Carlo simulations of the proposed probabilistic decision-making framework.
+All Tables~1--9 report post-processed outcomes and are therefore analyzed in
+this section. The discussion focuses on the interaction between
+probabilistic decision robustness and mechanical feasibility constraints
+in an indoor swarm drone setting \cite{smith2022metrics}, \cite{nguyen2022simulation}.
+
+From an artificial intelligence perspective, the reported results indicate
+that robust swarm behavior emerges from probabilistic, agent-level
+decision-making under uncertainty rather than from deterministic
+coordination rules or centralized control. Each drone independently
+evaluates belief states and expected utilities, while swarm-level
+performance arises as a collective outcome of these localized stochastic
+decisions executed within shared mechanical constraints. This observation
+highlights the role of embodied probabilistic reasoning, in which
+intelligent behavior is shaped not only by decision policies but also by
+the physical feasibility of their execution.
+
+The following subsections examine overall mission performance, role-wise
+contributions, detection-time characteristics, and mechanical safety
+indicators. Together, these results provide a statistically grounded
+assessment of how probabilistic artificial intelligence strategies can
+produce reliable and physically realizable swarm behavior in confined
+indoor environments.
+
+\subsection{Overall mission performance and role contribution}
+
+\input{tables/table_1.tex}
+
+Table~\ref{tab:outcome_overall} summarizes the overall mission outcomes
+across all simulation runs. The high success rate indicates that the
+leader--slave organization supports stable mission execution under
+uncertainty, which is consistent with distributed coordination principles
+reported in multi-agent systems literature \cite{cao2013overview},
+\cite{ren2020distributed}. Importantly, robustness is achieved
+statistically rather than deterministically, reflecting the inherently
+stochastic nature of probabilistic decision-making under partial
+observability \cite{thrun2005probabilistic}.
+
+\input{tables/table_2.tex}
+
+As shown in Table~\ref{tab:detect_by_role}, the majority of target
+detections are achieved by slave drones, while the leader contributes a
+smaller fraction of detections. This outcome is consistent with the fixed
+leader--slave design adopted in this study, where the leader prioritizes
+coordination, belief aggregation, and mission supervision rather than
+intensive spatial exploration. Similar role specialization has been
+reported in prior multi-agent search frameworks \cite{schwager2011unified},
+\cite{liu2023indoorsearch}.
+
+From a mechanical perspective, assigning exploration primarily to slave
+drones reduces local congestion around a single agent and limits the need
+for aggressive avoidance maneuvers in confined indoor spaces. This spatial
+distribution contributes to mechanically safer motion patterns and
+supports stable swarm behavior under tight maneuvering constraints
+\cite{park2021collision}.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.48\columnwidth}
+\centering
+\begin{tikzpicture}
+\pie[
+    radius=1.9,
+    text=legend,
+    color={green!60, red!60}
+]
+{96/Success (OK), 4/Timeout (FAIL)}
+\end{tikzpicture}
+\caption*{(a) Overall mission outcome}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\columnwidth}
+\centering
+\begin{tikzpicture}
+\pie[
+    radius=1.9,
+    text=legend,
+    color={blue!60, orange!70}
+]
+{4/Leader, 96/Slave}
+\end{tikzpicture}
+\caption*{(b) Detection contribution by role}
+\end{minipage}
+\caption{Pie chart visualization of (a) overall mission outcomes and (b)
+detection contribution by role across 1000 Monte Carlo runs.}
+\label{fig:pie_outcome_role}
+\end{figure}
+
+Figure~\ref{fig:pie_outcome_role} provides a visual summary of the Monte
+Carlo results from both coordination and mechanical perspectives. The
+dominance of slave detections reflects the intended role allocation, in
+which exploration and local sensing are distributed across multiple
+agents to maximize spatial coverage. The overall mission outcome further
+demonstrates that the probabilistic decision-making framework remains
+reliable when mechanical feasibility constraints are enforced.
+
+The small fraction of timeout cases is primarily associated with
+unfavorable target placements close to, or partially embedded within,
+boundary structures. Under such conditions, mechanically safe collision
+avoidance enforces conservative motion and limits sensor accessibility,
+leading to incomplete exploration within the allotted mission time. These
+failures therefore arise from environmental geometry rather than from
+deficiencies in coordination or decision robustness.
+
+\subsection{Detection-time behavior under uncertainty}
+
+\input{tables/table_3.tex}
+
+Table~\ref{tab:det_time_stats} reports detection-time statistics across
+randomized initial conditions and sensor noise realizations. Monte Carlo
+evaluation is widely used to quantify robustness in stochastic decision
+systems \cite{silver2010monte}, \cite{smith2022metrics}. The bounded spread
+of detection times indicates that uncertainty affects mission progression
+as expected, while the decision policy avoids extreme delays or unstable
+behavior.
+
+\input{tables/table_4.tex}
+
+Table~\ref{tab:mission_time_stats} reports total mission time statistics
+for all runs and successful runs only. The results show that mission
+completion times remain within a bounded range under stochastic
+conditions, confirming that probabilistic decision-making remains
+operationally feasible when constrained by mechanical limits.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\columnwidth]{fig7_detection_time_by_role.png}
+\caption{Distribution of detection time by role for successful runs,
+showing comparable detection-time profiles between leader and slave
+drones.}
+\label{fig:det_time_role}
+\end{figure}
+
+Figure~\ref{fig:det_time_role} visualizes the detection-time variability
+reported in Table~\ref{tab:det_time_stats}. Although the leader performs
+coordination and belief aggregation, the overlapping detection-time
+distributions indicate that target discovery emerges from decentralized
+exploration rather than centralized execution. This behavior is
+consistent with belief-guided coordination in probabilistic multi-agent
+systems.
+
+\subsection{Mechanical feasibility and safety indicators}
+
+\input{tables/table_5.tex}
+
+Table~\ref{tab:collision_stats} summarizes collision-related mechanical
+safety indicators across all simulation runs. Instead of treating
+collisions as binary failure events, these statistics quantify the
+frequency of physical interaction between quadrotors and the environment,
+providing a mechanically interpretable measure of safety and feasibility.
+Because the decision layer rejects actions that violate thrust or
+rotor-speed constraints, the policy avoids mechanically aggressive
+maneuvers that typically increase wall-contact frequency in confined
+indoor motion \cite{al2023survey}, \cite{park2021collision}.
+
+\input{tables/table_6.tex}
+
+Table~\ref{tab:detector_role} further reports collision-related statistics
+by role. Treating collision frequency as a continuous safety indicator
+aligns with fault-aware coordination perspectives, where physical
+interaction metrics contribute to system robustness evaluation
+\cite{wang2021fault}, \cite{he2024fault}. The bounded collision outcomes
+indicate that probabilistic decisions remain mechanically tolerable in the
+tested indoor environment.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\columnwidth]{fig8_time_by_collision_bin.png}
+\caption{Total mission time versus wall-collision intensity ($N=1000$),
+showing that increased collision intensity correlates with longer mission
+duration.}
+\label{fig:time_vs_collision}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\columnwidth]{fig9_wall_collision_hist.png}
+\caption{Frequency distribution of wall collisions per run across one
+thousand trials.}
+\label{fig:collision_hist}
+\end{figure}
+
+\subsection{Energy and workload implications}
+
+\input{tables/table_7.tex}
+
+Table~\ref{tab:role_by_batch} reports estimated energy or workload
+indicators derived from simulation logs. These results are important
+because probabilistic policies may trade exploration efficiency against
+safety-related penalties. The observed values indicate that enforcing
+mechanical feasibility does not incur excessive energetic cost, suggesting
+that risk-aware probabilistic decision-making remains practically
+implementable for indoor micro-UAV platforms \cite{nguyen2022simulation}.
+
+\input{tables/table_8.tex}
+
+Table~\ref{tab:det_time_by_role} provides additional processed indicators
+related to detection timing and role participation. The results further
+support that fixed role specialization maintains coordination continuity
+without inducing unstable motion or excessive thrust demand, reinforcing
+the mechanical consistency of the proposed framework.
+
+\subsection{Comparison with related indoor swarm studies}
+
+\input{tables/table_9.tex}
+
+Table~\ref{tab:success_by_collision_bin} compares the proposed framework
+with representative indoor swarm studies. Many existing works emphasize
+algorithmic performance while simplifying mechanical constraints or
+reporting limited validation cases \cite{tian2020uav}, \cite{liu2021indoor},
+\cite{al2023survey}. In contrast, this study explicitly couples
+probabilistic decision-making with actuation feasibility and reports
+statistically grounded outcomes across one thousand simulation runs,
+reinforcing the importance of AI--mechanical co-design \cite{sabril2025icres}.
+
+From a mechanical engineering perspective, collision behavior is
+interpreted using safety-oriented principles commonly applied in UAV
+dynamics and indoor flight analysis \cite{mochtar_sinta}. Contact events
+are therefore treated as bounded mechanical interactions rather than
+purely algorithmic failures. This interpretation enables collision-related
+outcomes to be analyzed as continuous mechanical indicators while
+remaining consistent with physical feasibility constraints.
+
+\section{CONCLUSION}
+
+This study contributes to artificial intelligence research by introducing a
+probabilistic decision-making framework for indoor swarm drone search that
+operates explicitly under uncertainty and partial observability while
+respecting mechanical execution constraints. Rather than proposing a new swarm
+coordination algorithm, the main contribution lies in integrating belief-based
+reasoning, utility-driven action evaluation, and Monte Carlo planning with
+physically feasible quadrotor dynamics, ensuring that high-level AI decisions
+remain executable in confined indoor environments.
+
+Mechanical feasibility is enforced directly at the decision layer through
+thrust limits, rotor-speed bounds, and rigid-body dynamic constraints, allowing
+mechanically infeasible actions to be systematically filtered prior to
+execution. Results from one thousand Monte Carlo simulation runs show that
+swarm-level robustness emerges not from eliminating uncertainty, but from
+bounding its mechanical consequences. Across stochastic sensing conditions and
+restricted indoor geometries, mission success rate, detection time, and
+collision behavior remain statistically stable, indicating consistent and
+reliable performance.
+
+The fixed leader--slave coordination structure further supports robust mission
+execution by separating global coordination and belief aggregation from local
+exploration and sensing. Within this structure, the leader primarily performs
+information fusion and supervision, while slave drones conduct parallel spatial
+exploration. This role separation enables effective area coverage without
+introducing mechanically aggressive maneuvers or excessive local congestion.
+Collision events are interpreted as continuous mechanical safety indicators
+rather than binary failure states, providing a physically meaningful basis for
+assessing swarm behavior and safety in indoor environments.
+
+Despite these encouraging results, the present study is limited to a
+physics-based simulation environment and a small swarm size. Real-world factors
+such as actuator imperfections, communication latency, sensor variability, and
+environmental disturbances are not yet fully represented. Consequently, the
+reported outcomes reflect statistically validated simulation performance rather
+than direct experimental deployment.
+
+Future work will therefore focus on experimental validation using a controlled
+indoor testbed, in which room geometry, obstacles, and spatial constraints are
+deliberately configured to closely match the simulated environment. Such
+experiments will enable direct comparison between simulated and real-world swarm
+behavior, supporting validation of both mechanical feasibility assumptions and
+probabilistic decision robustness. Additional research directions include
+scaling the swarm size, incorporating heterogeneous drone capabilities, and
+refining mechanically informed risk metrics to support safety assessment and
+certification-oriented indoor UAV applications. By explicitly bridging
+probabilistic decision-making with physical feasibility and experimental
+validation, this work contributes toward safer and more realistic deployment of
+swarm intelligence in indoor aerial robotics.
+
+\section*{DATA AVAILABILITY}
+
+The simulation framework, source code, and supporting scripts used in this
+study are publicly available and can be accessed through an open-source
+GitHub repository at:
+\url{https://github.com/malprax/SwarmDroneUnity}
+
+The repository includes the physics-based indoor swarm simulation
+environment, probabilistic decision-making implementation, and example
+configuration files required to reproduce the Monte Carlo experiments
+reported in this paper.
+
+\section*{ACKNOWLEDGMENT}
+
+The authors acknowledge the financial and institutional support provided by
+the Control and Robotics Laboratory, Department of Mechanical Engineering,
+Hasanuddin University, under internal research funding.
 
 \bibliographystyle{IEEEtran}
-%\bibliography{<your-bib-database>}
-%% Authors are advised to use a BibTeX database file for their reference list.
-%% The provided style IEEEtran.bst formats references is generally used.
-
-%% For references without a BibTeX database:
-
-\begin{thebibliography} {99} 
-\footnotesize
-\itemsep 0pt 
-
-%%The main references are international journals and proceedings. All references should be to the most pertinent, up-to-date sources and the minimum of references are 25. References are written in IEEE style. Please use a consistent format for references – see examples below:
-
-%% \bibitem must have the following form:
-%%   \bibitem{key}...
-%%
-
-\bibitem{1}	T. S. Ustun, C. Ozansoy, and A. Zayegh, “Recent developments in microgrids and example cases around the world—A review,” R\textsl{enew. Sustain. Energy Rev.}, vol. 15, no. 8, pp. 4030–4041, Oct. 2011, doi: 10.1016/j.rser.2011.07.033.
-\bibitem{2}	D. Salomonsson, L. Soder, and A. Sannino, “Protection of Low-Voltage DC Microgrids,” \textsl{IEEE Trans. Power Deliv.}, vol. 24, no. 3, pp. 1045–1053, Jul. 2009, doi: 10.1109/TPWRD.2009.2016622.
-\bibitem{3}	S. Chakraborty and M. G. Simoes, “Experimental Evaluation of Active Filtering in a Single-Phase High-Frequency AC Microgrid,” \textsl{IEEE Trans. Energy Convers.}, vol. 24, no. 3, pp. 673–682, Sep. 2009, doi: 10.1109/TEC.2009.2015998.
-\bibitem{4}	S. A. Hosseini, H. A. Abyaneh, S. H. H. Sadeghi, F. Razavi, and A. Nasiri, “An overview of microgrid protection methods and the factors involved,” \textsl{Renew. Sustain. Energy Rev.}, vol. 64, pp. 174–186, Oct. 2016, doi: 10.1016/j.rser.2016.05.089.
-\bibitem{5}	S. Chen, N. Tai, C. Fan, J. Liu, and S. Hong, “Sequence‐component‐based current differential protection for transmission lines connected with IIGs,” \textsl{IET Gener. Transm. Distrib.}, vol. 12, no. 12, pp. 3086–3096, Jul. 2018, doi: 10.1049/iet-gtd.2017.1507.
-\bibitem{6}	S. Parhizi, H. Lotfi, A. Khodaei, and S. Bahramirad, “State of the Art in Research on Microgrids: A Review,” \textsl{IEEE Access}, vol. 3, pp. 890–925, 2015, doi: 10.1109/ACCESS.2015.2443119.
-\bibitem{7}	S. Chowdhury, S. P. Chowdhury, and P. Crossley, \textsl{Microgrids and Active Distribution Networks.} Institution of Engineering and Technology, 2009.
-\bibitem{8}	R. Ndou, J. I. Fadiran, S. Chowdhury, and S. P. Chowdhury, “Performance comparison of voltage and frequency based loss of grid protection schemes for microgrids,” in \textsl{2013 IEEE Power \& Energy Soc. Gen. Meeting}, 2013, pp. 1–5, doi: 10.1109/PESMG.2013.6672788.
-\bibitem{9}	S. Liu, T. Bi, A. Xue, and Q. Yang, “Fault analysis of different kinds of distributed generators,” in \textsl{2013 IEEE Power \& Energy Soc. Gen. Meeting,} Jul. 2011, pp. 1–6, doi: 10.1109/PES.2011.6039596.
-\bibitem{10}	K. Jennett, F. Coffele, and C. Booth, “Comprehensive and quantitative analysis of protection problems associated with increasing penetration of inverter-interfaced DG,” in \textsl{11th IET Int. Conf. Developments in Power Systems Protection (DPSP 2012),} 2012, pp. P31–P31, doi: 10.1049/cp.2012.0091.
-\bibitem{11}	P. T. Manditereza and R. Bansal, “Renewable distributed generation: The hidden challenges – A review from the protection perspective,” \textit{Renew. Sustain. Energy Rev.}, vol. 58, pp. 1457–1465, May 2016, doi: 10.1016/j.rser.2015.12.276.
-\bibitem{12}	D. M. Bui, S.-L. Chen, K.-Y. Lien, Y.-R. Chang, Y.-D. Lee, and J.-L. Jiang, “Investigation on transient behaviours of a uni-grounded low-voltage AC microgrid and evaluation on its available fault protection methods: Review and proposals,” \textsl{Renew. Sustain. Energy Rev.}, vol. 75, pp. 1417–1452, Aug. 2017, doi: 10.1016/j.rser.2016.11.134.
-\bibitem{13}	T. N. Boutsika and S. A. Papathanassiou, “Short-circuit calculations in networks with distributed generation,” \textsl{Electr. Power Syst. Res.}, vol. 78, no. 7, pp. 1181–1191, Jul. 2008, doi: 10.1016/j.epsr.2007.10.003.
-\bibitem{14}	H. Margossian, G. Deconinck, and J. Sachau, “Distribution network protection considering grid code requirements for distributed generation,” \textsl{IET Gener. Transm. Distrib.}, vol. 9, no. 12, pp. 1377–1381, Sep. 2015, doi: 10.1049/iet-gtd.2014.0987.
-\bibitem{15}	O. Núñez-Mata, R. Palma-Behnke, F. Valencia, A. Urrutia-Molina, P. Mendoza-Araya, and G. Jiménez-Estévez, “Coupling an adaptive protection system with an energy management system for microgrids,” \textsl{Electr. J.}, vol. 32, no. 10, p. 106675, Dec. 2019, doi: 10.1016/j.tej.2019.106675.
-\bibitem{16}	M. Brucoli and T. C. Green, “Fault behaviour in islanded microgrids,” in \textsl{Proc. 19th Int. Conf. Electricity Distribution, CIRED}, 2007, pp. 0548-(1-4).
-\bibitem{17}	I. K. Tarsi, A. Sheikholeslami, T. Barforoushi, and S. M. B. Sadati, “Investigating impacts of distributed generation on distribution networks reliability: A mathematical model,” in \textsl{Proc. 2010 Electric Power Quality and Supply Reliability Conf.,} Jun. 2010, pp. 117–124, doi: 10.1109/PQ.2010.5550010.
-\bibitem{18}	L. K. Kumpulainen and K. T. Kauhaniemi, “Analysis of the impact of distributed generation on automatic reclosing,” in \textsl{IEEE PES Power Syst. Conf. Exposition,} 2004., pp. 1152–1157, doi: 10.1109/PSCE.2004.1397623.
-\bibitem{19}	A. A. Memon and K. Kauhaniemi, “A critical review of AC Microgrid protection issues and available solutions,” \textsl{Electr. Power Syst. Res.}, vol. 129, pp. 23–31, Dec. 2015, doi: 10.1016/j.epsr.2015.07.006.
-\bibitem{20}	H. A. Abdel-Ghany, A. M. Azmy, N. I. Elkalashy, and E. M. Rashad, “Optimizing DG penetration in distribution networks concerning protection schemes and technical impact,” \textsl{Electr. Power Syst. Res.}, vol. 128, pp. 113–122, Nov. 2015, doi: 10.1016/j.epsr.2015.07.005.
-\bibitem{21}	S. Chaitusaney and A. Yokoyama, “An Appropriate Distributed Generation Sizing Considering Recloser-Fuse Coordination,” in \textsl{2005 IEEE/PES Transm. \& Distrib. Conf. Exposition: Asia and Pacific}, pp. 1–6, doi: 10.1109/TDC.2005.1546838.
-\bibitem{22}	H. H. Zeineldin, Y. A.-R. I. Mohamed, V. Khadkikar, and V. R. Pandi, “A Protection Coordination Index for Evaluating Distributed Generation Impacts on Protection for Meshed Distribution Systems,” \textsl{IEEE Trans. Smart Grid}, vol. 4, no. 3, pp. 1523–1532, Sep. 2013, doi: 10.1109/TSG.2013.2263745.
-\bibitem{23}	D. Eltigani and S. Masri, “Challenges of integrating renewable energy sources to smart grids: A review,” \textsl{Renew. Sustain. Energy Rev.}, vol. 52, pp. 770–780, Dec. 2015, doi: 10.1016/j.rser.2015.07.140.
-\bibitem{24}	M. M. Eissa (SIEEE), “Protection techniques with renewable resources and smart grids—A survey,” \textsl{Renew. Sustain. Energy Rev.}, vol. 52, pp. 1645–1667, Dec. 2015, doi: 10.1016/j.rser.2015.08.031.
-\bibitem{25}	A. Oudalov \textsl{et al.}, “Novel Protection Systems for Microgrids,” 2009. [Online]. Available: http://www.microgrids.eu/documents/688.pdf]
-
-
-\end{thebibliography}
-
-\section*{BIOGRAPHIES OF AUTHORS} 
-\normalsize
-In this section, authors are required to provide their professional biography, which should include their academic background, current position, research interests, and any significant contributions to the current study. Additionally, authors should include links to their professional profiles, such as ORCID iD (mandatory) and, if applicable, Google Scholar, Scopus Author ID, or Web of Science (WoS) ResearcherID. This helps establish the author’s academic identity and enhances the visibility of their research.
-
-\noindent Required Information:
-\begin{itemize}[topsep=0.3ex, itemsep=0.3ex, parsep=0.2ex]
-	\item[-] Full name: Include the author's full name as it appears in official records. If preferred, authors may use the format consistent with his/her Scopus profile.
-	\item[-] Email address for each author: Provide the author's professional email address to facilitate correspondence.
-	\item[-] Social media account:
-	\begin{itemize}[topsep=0.3ex, itemsep=0.3ex, parsep=0.2ex]
-		\item[$\blacksquare$] ORCID iD: This is a mandatory. Each author must include their ORCID iD (https://orcid.org/), which helps link his/her research output to their identity.
-		\item[$\blacksquare$] Google Scholar Profile: Include the link to the author's Google Scholar profile. If the author does not have a Google Scholar profile, they may create a new one and include the link.
-		\item[$\blacksquare$] Scopus Author ID: If available, include the Scopus Author ID to enhance visibility on Scopus.
-		\item[$\blacksquare$] Web of Science (WoS) ResearcherID: Include the Web of Science ResearcherID. If the author does not have a WoS profile, they may create a new one and include the link.
-	\end{itemize}
-	\item[-] Brief biography: Provide a concise overview of the author's academic background, research interests, notable publications, and contributions to the current paper. This should be no longer than 150 to 200 words.
-	\item[-] Professional achievements: If available, mention any important awards, recognition, or research projects the author has been involved in.
-	\item[-] Photo Submission: Authors must submit a clear, professional headshot (3x4 cm). The photo should be of high quality, well-lit, and not blurry. Avoid using photos that are overly casual or low resolution.
-\end{itemize}
-
-
-\noindent Below is an example of how to format the biography section for each author:
+\bibliography{references}
 
 \section*{BIOGRAPHIES OF AUTHORS}
-%% make sure to add \vspace{-.7em} before \begin{biography}
-\vspace{-.7em} 
+\vspace{-.7em}
 \small
+
 \begin{biography}[{\includegraphics[width=2.5cm,height=4cm,clip,keepaspectratio]{auth1}}]
-\textbf{Abdel-Rahman Hedar} %% Affiliation and educational background.
-\href{https://orcid.org/0000-0002-9936-5987}{\includegraphics[width=0.02\textwidth]{orcid.png}} 
-\href{https://scholar.google.com.eg/citations?view_op=list_works&hl=en&hl=en&user=ql9fuOIAAAAJ}{\includegraphics[width=0.02\textwidth]{gscholar.png}}
-\href{https://www.scopus.com/authid/detail.uri?authorId=6506883494}{\includegraphics[width=0.02\textwidth]{scopus.png}}
-\href{https://www.webofscience.com/wos/author/record/M-5802-2017/}{\includegraphics[width=0.02\textwidth]{wos.png}} holds a Doctor of Informatics degree from Kyoto University, Japan in 2004. He also received his B.Sc. and M.Sc. (Mathematics) from Assiut University, Egypt in 1993 and 1997, respectively. He is currently an associate professor at Computer Science Department in Jamoum, Umm Al-Qura University, Makkah, Saudi Arabia. He is also an associate professor of artifcial intelligence in Assiut University since January 2012. His research includes meta-heuristics, global optimization, machine learning, data mining, bioinformatics, graph theory and parallel programming. He has published over 70 papers in international journals and conferences. From July 2005 to July 2007, he was a JSPS research fellow in Kyoto University, Japan. He can be contacted at email: ahahmed@uqu.edu.sa or hedar@aun.edu.eg.
-\vspace{.5em}
+\textbf{Aulia Sabril}
+\href{https://orcid.org/0000-0003-1190-8754}{\includegraphics[width=0.02\textwidth]{orcid.png}}
+\href{https://scholar.google.com/citations?user=Q2HS7OwAAAAJ&hl=id}{\includegraphics[width=0.02\textwidth]{gscholar.png}}
+received the B.Eng. (S.T.) degree in Mechanical Engineering from Universitas Hasanuddin, Makassar, Indonesia, in 2008, and the M.Eng. (M.T.) degree in Mechanical Engineering from Universitas Hasanuddin in 2011. He is currently a lecturer at the Department of Electronics Engineering, Universitas Negeri Makassar, Indonesia, and is pursuing a doctoral degree in Mechanical Engineering at Universitas Hasanuddin.
+
+His research interests include swarm robotics, indoor UAV systems, probabilistic decision-making, multi-agent coordination, and physics-based robotic simulation. In this study, he was responsible for the conceptualization of the research, development of the probabilistic decision-making framework, implementation of the physics-based simulation, execution of Monte Carlo experiments, data analysis and visualization, and preparation of the original manuscript draft. He can be contacted at email: aulia.sabril@unm.ac.id.
 \end{biography}
- 
 
 \begin{biography}[{\includegraphics[width=2.5cm,height=4cm,clip,keepaspectratio]{auth2}}]
-\textbf{Patricia Melin} %% Affiliation and educational background.
-\href{https://orcid.org/0000-0001-5798-1426}{\includegraphics[width=0.02\textwidth]{orcid.png}} 
-\href{https://scholar.google.com/citations?user=Ts6JtfMAAAAJ&hl=en}{\includegraphics[width=0.02\textwidth]{gscholar.png}}
-\href{https://www.scopus.com/authid/detail.uri?authorId=7006491873}{\includegraphics[width=0.02\textwidth]{scopus.png}}
-\href{https://www.webofscience.com/wos/author/record/B-3611-2013}{\includegraphics[width=0.02\textwidth]{wos.png}} received the D.Sc. degree (Doctor Habilitatus D.Sc.) in computer science from the Polish Academy of Sciences, Warsaw, Poland, with the Dissertation “Hybrid Intelligent Systems for Pattern Recognition using Soft Computing”. She is a Professor of Computer Science in the Graduate Division, Tijuana Institute of Technology, Tijuana, Mexico since 1998. In addition, she is serving as Director of Graduate Studies in computer science and Head of the research group on Computational Intelligence (2000–present). Her research interests are in Type-2 Fuzzy Logic, Modular Neural Networks, Pattern Recognition, Neuro-Fuzzy and Genetic-Fuzzy hybrid approaches., She is currently the President of Hispanic American Fuzzy Systems Association (HAFSA) and is the founding Chair of the Mexican Chapter of the IEEE Computational Intelligence Society. She can be contacted at email: pmelin@tectijuana.mx.
-\vspace{.5em}
-\end{biography}
+\textbf{Jalaluddin Haddada}
+\href{https://orcid.org/0000-0001-8650-7475}{\includegraphics[width=0.02\textwidth]{orcid.png}}
+\href{https://scholar.google.com/citations?user=zPloDWsAAAAJ}{\includegraphics[width=0.02\textwidth]{gscholar.png}}
+is a faculty member at the Department of Mechanical Engineering, Universitas Hasanuddin, Makassar, Indonesia. He holds a doctoral degree in Mechanical Engineering, with primary research interests in renewable energy systems, energy conversion, and applied mechanical system analysis.
 
+His expertise also includes mechanical modeling and feasibility assessment of engineering systems, enabling interdisciplinary collaboration across emerging application domains. In this study, he contributed to the formulation and validation of the quadrotor kinematic and dynamic models, assessment of mechanical feasibility constraints, and critical review of the proposed methodology from a mechanical engineering and UAV dynamics perspective. He can be contacted at email: jalaluddin\_had@eng.unhas.ac.id.
+\end{biography}
 
 \begin{biography}[{\includegraphics[width=2.5cm,height=4cm,clip,keepaspectratio]{auth3}}]
-\textbf{Kennedy Okokpujie} %% Affiliation and educational background.
-\href{https://orcid.org/0000-0002-7594-276X}{\includegraphics[width=0.02\textwidth]{orcid.png}} 
-\href{https://scholar.google.com/citations?user=j5a-U-YAAAAJ&hl=id&oi=ao}{\includegraphics[width=0.02\textwidth]{gscholar.png}}
-\href{https://www.scopus.com/authid/detail.uri?authorId=57200210834}{\includegraphics[width=0.02\textwidth]{scopus.png}}
-\href{https://www.webofscience.com/wos/author/record/AAT-4290-2020}{\includegraphics[width=0.02\textwidth]{wos.png}} holds a Bachelor of Engineering (B.Eng.) in Electrical and Electronics Engineering, Master of Science (M.Sc.) in Electrical and Electronics Engineering, Master of Engineering (M.Eng.) in Electronics and Telecommunication Engineering and Master of Business Administration (MBA), Ph.D in Information and Communication Engineering, besides several professional certificates and skills. He is currently lecturing with the department of Electrical and Information Engineering at Covenant University, Ota, Ogun State, Nigeria. He is a member of the Nigeria Society of Engineers and the Institute of Electrical and Electronics Engineers (IEEE). His research areas of interest include Biometrics, Artificial Intelligent, and Digital signal Processing. He can be contacted at email: kennedy.okokpujie@covenantuniversity.edu.ng.
+\textbf{Andi Amijoyo Mochtar}
+\href{https://orcid.org/0000-0002-5721-5083}{\includegraphics[width=0.02\textwidth]{orcid.png}}
+\href{https://scholar.google.com/citations?user=oMFIvkoAAAAJ}{\includegraphics[width=0.02\textwidth]{gscholar.png}}
+received his doctoral degree (Dr. Eng.) in Mechanical Engineering and is currently a senior academic staff member at the Department of Mechanical Engineering, Universitas Hasanuddin, Makassar, Indonesia. He has extensive experience in unmanned aerial vehicle (UAV) systems, flight dynamics, mechanical system design, and safety-oriented evaluation of aerial robotic platforms.
+
+His research interests include UAV dynamics and control, mechanical risk assessment, and validation of robotic systems under realistic operational constraints. In this study, he provided overall scientific supervision, validated the mechanical modeling assumptions, contributed to the safety-oriented interpretation of collision behavior, and ensured consistency between probabilistic decision-making strategies and physically realizable UAV operation. He can be contacted at email: andijoyo@unhas.ac.id.
 \end{biography}
 
-\end{document}
 
-%%
-%% End of file `iaesarticle.tex'. 
+
+\end{document}

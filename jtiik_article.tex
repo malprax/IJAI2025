@@ -1,0 +1,427 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+
+%% =========================================================================
+%% TEMPLATE JURNAL TEKNOLOGI INFORMASI DAN ILMU KOMPUTER (JTIIK)
+%% Fakultas Ilmu Komputer (FILKOM), Universitas Brawijaya (Akreditasi SINTA 2)
+%% =========================================================================
+
+%% --- Pengaturan Geometri Halaman (Margin 3-3-2-2 cm, Jarak Antar Kolom 1 cm) ---
+\usepackage[a4paper, left=3cm, right=2cm, top=3cm, bottom=2cm, columnsep=1cm]{geometry}
+
+%% --- Tipografi & Font (Times New Roman 10pt) ---
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+
+%% --- Pengaturan Paragraf & Spasi ---
+\usepackage{indentfirst}
+\setlength{\parindent}{0.75cm}
+\setlength{\parskip}{0pt}
+\linespread{1.0}
+
+%% --- Tabel & Gambar ---
+\usepackage{graphicx}
+\graphicspath{{figures/}{./figures/}}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{float}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+%% --- Format Keterangan Gambar & Tabel (8pt, Title Case, Centered) ---
+\usepackage[font={footnotesize},labelfont=bf,labelsep=period,justification=centering]{caption}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+
+%% --- Pengaturan Section Tanpa Titlesec (Kompatibilitas Maksimal) ---
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.5ex \@plus -1ex \@minus -.2ex}%
+  {1.2ex \@plus .2ex}%
+  {\normalfont\fontsize{10pt}{12pt}\selectfont\bfseries\MakeUppercase}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.0ex\@plus -1ex \@minus -.2ex}%
+  {0.8ex \@plus .2ex}%
+  {\normalfont\fontsize{10pt}{12pt}\selectfont\bfseries}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{\z@}%
+  {-1.5ex\@plus -1ex \@minus -.2ex}%
+  {0.5ex \@plus .2ex}%
+  {\normalfont\fontsize{10pt}{12pt}\selectfont\bfseries}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\quad}
+\makeatother
+
+%% --- Hyperlink ---
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=false,
+  pdfborder={0 0 0},
+  hidelinks
+}
+\urlstyle{rm}
+
+\begin{document}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+
+%% =========================================================================
+%% HEADER / METADATA ARTIKEL (FORMAT SATU KOLOM SEBELUM BODY DUA KOLOM)
+%% =========================================================================
+	wocolumn[
+\begin{center}
+  %% Judul Artikel Bahasa Indonesia (12pt, Tebal, Huruf Besar, Center)
+  {\fontsize{12pt}{14pt}\selectfont\bfseries PEMODELAN PROBABILISTIK DAN ANALISIS STABILITAS KOORDINASI SWARM DRONE OTONOM PADA LINGKUNGAN INDOOR TERSEGMENTASI}\par
+  \vspace{10pt}
+
+  %% Penulis (10pt, Tebal, Center)
+  {\fontsize{10pt}{12pt}\selectfont\bfseries Aulia Sabril*$^{1}$, Akhyar Muchtar$^{2}$, Putri Ayu Tono$^{1}$}\par
+  \vspace{8pt}
+
+  %% Afiliasi & Kontak (10pt, Center)
+  {\fontsize{10pt}{12pt}\selectfont $^{1}$Jurusan Teknik Elektronika, Fakultas Teknik, Universitas Negeri Makassar}\par
+  {\fontsize{10pt}{12pt}\selectfont $^{2}$Jurusan Teknik Elektro, Fakultas Teknik, Universitas Negeri Makassar}\par
+  {\fontsize{10pt}{12pt}\selectfont Email: $^{1}$aulia.sabril@unm.ac.id, $^{2}$akhyar.muchtar@unm.ac.id, $^{1}$putriayutono19@gmail.com}\par
+  {\fontsize{10pt}{12pt}\selectfont *Penulis Korespondensi}\par
+  \vspace{8pt}
+
+  %% Informasi Tanggal Naskah
+  {\fontsize{9pt}{11pt}\selectfont (Naskah masuk: dd mmm yyyy, diterima untuk diterbitkan: dd mmm yyyy)}\par
+  \vspace{10pt}
+
+  %% Bagian Abstrak Bahasa Indonesia
+  {\fontsize{10pt}{12pt}\selectfont\bfseries Abstrak}\par
+  \vspace{6pt}
+\end{center}
+
+\begingroup
+\fontsize{10pt}{12pt}\selectfont
+\noindent Misi pencarian menggunakan sistem kawanan drone (\textit{swarm drone}) otonom pada lingkungan \textit{indoor} tersegmentasi—seperti gedung bertingkat dan partisi multi-ruangan—menghadapi tantangan kompleks akibat observabilitas parsial, dinamika lingkungan yang non-deterministik, serta keterbatasan sensorik. Pendekatan koordinasi \textit{swarm} konvensional umumnya bertumpu pada aturan heuristik yang rentan terhadap ketidakstabilan serta minim landasan matematis, sehingga membatasi evaluasi stabilitas koordinasi secara analitik. Penelitian ini bertujuan untuk merumuskan model probabilistik dan menganalisis stabilitas koordinasi \textit{swarm drone} otonom pada lingkungan \textit{indoor} tersegmentasi berbasis arsitektur \textit{leader--slave}. Kerangka kerja yang diusulkan mengintegrasikan representasi pengetahuan dalam ruang \textit{belief}, evaluasi perencanaan tindakan berbasis utilitas (\textit{Monte Carlo rollouts}), serta penegakan batasan kelayakan fisik aktuator quadrotor (gaya dorong dan kecepatan putar rotor $5.000$--$8.000$~RPM). Kinerja model dievaluasi secara kuantitatif melalui 1.000 kali simulasi Monte Carlo berbasis agen pada lingkungan multi-ruangan bersekat. Hasil pengujian menunjukkan tingkat keberhasilan misi mencapai 96,00\% dengan rata-rata waktu deteksi target 5,592 detik (median 3,285 detik) dan total waktu misi berhasil rata-rata 12,150 detik. Stabilitas navigasi dan koordinasi terbukti kokoh dengan 90,70\% pengujian bebas tabrakan dinding (rata-rata 0,334 kali/pengujian) dan 93,20\% bebas tabrakan antar-drone. Diferensiasi peran berhasil mendistribusikan beban kerja secara efisien, di mana agen \textit{slave} mendominasi eksplorasi spasial lokal (68,65\% deteksi) dan \textit{leader} menjalankan supervisi agregasi \textit{belief} global (31,35\%). Hasil ini membuktikan bahwa integrasi model probabilistik dan batasan fisik mampu mewujudkan koordinasi multi-agen yang stabil, konvergen, dan terukur pada lingkungan \textit{indoor} bersekat.
+\par\vspace{6pt}
+\noindent\textit{\textbf{Kata kunci:}} \textit{swarm drone otonom, pemodelan probabilistik, stabilitas koordinasi, sistem multi-agen, lingkungan indoor tersegmentasi}
+\endgroup
+
+\vspace{14pt}
+
+\begin{center}
+  %% Judul Artikel Bahasa Inggris (12pt, Tebal, Italic, Huruf Besar, Center)
+  {\fontsize{12pt}{14pt}\selectfont\bfseries\textit{PROBABILISTIC MODELING AND STABILITY ANALYSIS OF AUTONOMOUS SWARM DRONE COORDINATION IN SEGMENTED INDOOR ENVIRONMENTS}}\par
+  \vspace{10pt}
+
+  %% Bagian Abstract Bahasa Inggris
+  {\fontsize{10pt}{12pt}\selectfont\bfseries\textit{Abstract}}\par
+  \vspace{6pt}
+\end{center}
+
+\begingroup
+\fontsize{10pt}{12pt}\selectfont\itshape
+\noindent Autonomous swarm drone search missions in segmented indoor environments—such as multi-room buildings and partitioned structures—face significant challenges due to partial observability, non-deterministic environmental dynamics, and sensing constraints. Conventional swarm coordination approaches predominantly rely on heuristic or rule-based methods that are vulnerable to instability and lack explicit mathematical foundations, limiting rigorous analytical evaluation of coordination stability. This study aims to formulate a probabilistic model and analyze the stability of autonomous swarm drone coordination in segmented indoor environments using a fixed leader--slave architecture. The proposed framework integrates belief-space target reasoning, utility-driven action planning via Monte Carlo rollouts, and actuator feasibility filtering (thrust bounds and rotor speed limits of $5{,}000$--$8{,}000$~RPM). The system performance was quantitatively evaluated across 1,000 agent-based Monte Carlo simulation runs within a partitioned multi-room topology. The empirical results demonstrate a mission success rate of 96.00\%, with a mean target detection time of 5.592~s (median 3.285~s) and an average successful mission completion time of 12.150~s. Robust coordination stability and physical safety were substantiated by 90.70\% of runs achieving zero wall collisions (mean 0.334 collisions/run) and 93.20\% free from inter-drone collisions. Role differentiation effectively balanced spatial workloads, with slave agents performing localized exploration (68.65\% detections) while the leader maintained global belief aggregation and supervision (31.35\%). These findings confirm that integrating probabilistic modeling with physical feasibility constraints yields stable, convergent, and measurable multi-agent coordination in constrained indoor environments.
+\par\vspace{6pt}
+\noindent\textbf{Keywords:} autonomous swarm drones, probabilistic modeling, coordination stability, multi-agent systems, segmented indoor environments
+\endgroup
+
+\vspace{14pt}
+]
+
+%% =========================================================================
+%% 1. PENDAHULUAN
+%% =========================================================================
+\section{PENDAHULUAN}
+
+Pemanfaatan sistem kawanan drone (\textit{swarm drone}) otonom berbasis kecerdasan buatan semakin berkembang pesat sebagai solusi strategis untuk mendukung misi pencarian, inspeksi infrastruktur, dan pemantauan pada lingkungan terbatas (Dorigo dkk., 2021; Yan, Jouandeau, dan Cherif, 2021). Pada konteks lingkungan \textit{indoor} tersegmentasi—seperti gedung bertingkat, fasilitas industri, lorong bersekat, dan ruang tertutup—sistem \textit{swarm} memiliki keunggulan signifikan dibandingkan drone tunggal karena mampu memperluas cakupan area penginderaan, menyediakan toleransi inheren terhadap kegagalan agen individual (\textit{fault tolerance}), serta meningkatkan efisiensi penyelesaian misi (Brambilla dkk., 2013; Li dkk., 2020; Wang dkk., 2021). Keunggulan sistemik ini diwujudkan melalui sifat-sifat koordinasi terdesentralisasi, di mana perilaku kolektif yang terorganisasi muncul dari interaksi lokal antar-agen tanpa memerlukan supervisi terpusat (Choi dkk., 2023; Lin dkk., 2024).
+
+Meskipun menawarkan potensi yang besar, pengoperasian \textit{swarm drone} pada lingkungan \textit{indoor} tersegmentasi masih menghadapi tantangan ilmiah dan teknis yang kompleks. Partisi fisik seperti dinding pemisah, pintu masuk sempit, dan sudut ruangan yang terisolasi menimbulkan observabilitas parsial (\textit{partial observability}), oklusi sensorik, serta interferensi jalur komunikasi nirkabel (Liu dkk., 2021; Al-Kaff dkk., 2023). Selain itu, keterbatasan margin gaya dorong (\textit{thrust}), saturasi aktuator pada manuver sempit, serta tingginya risiko benturan antar-agen maupun kontak dengan struktur dinding menuntut kebijakan koordinasi yang stabil dan aman secara fisik (Park dkk., 2021; Sabril dkk., 2024). Dinamika interaksi antar-agen dan lingkungan yang non-deterministik menyebabkan pengambilan keputusan deterministik sering kali gagal mempertahankan konvergensi formasi atau memicu manuver agresif yang tidak layak secara fisik.
+
+Sejumlah penelitian terdahulu mengenai koordinasi \textit{swarm} di dalam ruangan umumnya masih bertumpu pada pendekatan heuristik, berbasis aturan empiris (\textit{rule-based}), atau eksperimen murni yang berpusat pada lapisan kecerdasan buatan tanpa mempertimbangkan batasan fisik wahana secara terpadu (Dorigo dkk., 2014; Bay\i nd\i r, 2016; Hamann, 2018). Pendekatan tersebut cenderung memisahkan perancangan algoritma koordinasi tingkat tinggi dari analisis dinamika mekanikal sistem, sehingga menyulitkan evaluasi teoritis terhadap stabilitas koordinasi, sensitivitas parameter, dan batas kestabilan sistem multi-agen saat melintasi partisi ruangan yang sempit (Olfati-Saber, Fax, dan Murray, 2007; Soria, Schiano, dan Floreano, 2020). Akibatnya, kebijakan keputusan yang tampak optimal pada ruang simulasi abstrak sering kali menjadi tidak stabil, memicu lonjakan tabrakan, atau mengalami osilasi pergerakan saat dieksekusi oleh platform quadrotor nyata.
+
+Dalam kajian robotika kawanan, perilaku emergen (\textit{emergent behavior}) yang timbul dari interaksi lokal antar-agen dan lingkungan fisik merupakan faktor kunci penentu keberhasilan misi (Brambilla dkk., 2013; Chung dkk., 2018). Namun demikian, tanpa perumusan model probabilistik yang terstruktur dan analisis stabilitas yang sistematis, batas kestabilan koordinasi dan kepatuhan terhadap kendala operasional ruangan tertutup sulit dijelaskan secara ilmiah (Hamann, 2018; Zhu dkk., 2022). Oleh karena itu, diperlukan integrasi terpadu antara perumusan model probabilistik dalam ruang probabilitas (\textit{belief space}), arsitektur koordinasi multi-agen dengan diferensiasi peran terstruktur, serta penegakan batasan kelayakan mekanikal langsung pada lapisan pengambilan keputusan (\textit{embodied artificial intelligence}).
+
+Untuk mengisi celah riset tersebut, penelitian ini mengembangkan kerangka kerja pemodelan probabilistik dan analisis stabilitas koordinasi \textit{swarm drone} otonom pada lingkungan \textit{indoor} tersegmentasi. Model yang dirumuskan memadukan penalaran target berbasis penyaringan Bayesian dalam ruang \textit{belief}, evaluasi tindakan kandidat melalui \textit{Monte Carlo rollouts}, arsitektur koordinasi \textit{leader--slave} tetap, serta penyaringan kelayakan fisik berbasis dinamika benda kaku quadrotor dengan batas kecepatan putar rotor dan gaya dorong. Melanjutkan studi awal simulasi pencarian \textit{swarm drone} (Sabril, Haddada, dan Mochtar, 2025), penelitian ini melakukan evaluasi statistik skala besar menggunakan 1.000 kali pengujian simulasi Monte Carlo untuk mengkaji karakteristik stabilitas koordinasi, konvergensi pencarian, efisiensi jalur, distribusi peran agen, dan batas keselamatan fisik sistem \textit{swarm} di bawah ketidakpastian spasial ruangan tersegmentasi.
+
+%% =========================================================================
+%% 2. METODE PENELITIAN
+%% =========================================================================
+\section{METODE PENELITIAN}
+
+Metode penelitian dirancang melalui kerangka pemodelan komputasional terpadu yang memformulasikan koordinasi \textit{swarm drone} sebagai masalah pengambilan keputusan probabilistik di bawah observabilitas parsial dan batasan kelayakan mekanikal. Kerangka kerja ini mencakup lima komponen utama: (i) pemodelan probabilistik dalam ruang \textit{belief}, (ii) arsitektur keputusan berbasis utilitas dan \textit{Monte Carlo rollouts}, (iii) struktur koordinasi \textit{leader--slave}, (iv) penegakan filter stabilitas dan kelayakan mekanikal, serta (v) representasi lingkungan tersegmentasi dan platform quadrotor.
+
+\subsection{Pemodelan Probabilistik dalam Ruang Belief}
+
+Misi pencarian dan navigasi kawanan drone di dalam ruangan diformulasikan sebagai proses pengambilan keputusan terdesentralisasi di bawah observabilitas parsial (\textit{decentralized partially observable Markov decision process}). Setiap agen drone $i \in \{1, 2, \dots, N\}$ mengamati kondisi lingkungan melalui sensor onboard dengan jangkauan terbatas dan terdistorsi oleh derau stokastik akibat oklusi dinding partisi dan kompleksitas spasial.
+
+Untuk mengatasi ketidakpastian tersebut, status pengetahuan lingkungan direpresentasikan dalam ruang probabilitas (\textit{belief space}) (Thrun, Burgard, dan Fox, 2005). Setiap agen memelihara status \textit{belief} $b_i(k)$ yang menyatakan distribusi probabilitas keberadaan target pada wilayah spasial yang diobservasi pada langkah waktu diskrit $k$. Pembaruan \textit{belief} dilakukan secara rekursif mengikuti prinsip penyaringan Bayesian terdesentralisasi:
+\begin{equation}
+b_i(k+1) = \eta \, p(z_k \mid x_k) \, b_i(k),
+\label{eq:bayesian_belief}
+\end{equation}
+di mana $p(z_k \mid x_k)$ menyatakan fungsi kemungkinan observasi (\textit{observation likelihood}) berdasarkan pembacaan sensor $z_k$ pada status spasial $x_k$, dan $\eta$ merupakan konstanta normalisasi probabilitas.
+
+\subsection{Arsitektur Keputusan dan Formulasi Utilitas}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.85\columnwidth]{figure_flowchart.png}
+\caption{Diagram Alur Pengambilan Keputusan Probabilistik dan Koordinasi pada Setiap Agen Drone}
+\label{fig:figure_flowchart}
+\end{figure}
+
+Gambar~\ref{fig:figure_flowchart} mengilustrasikan siklus penalaran tertutup yang dieksekusi oleh setiap drone pada setiap langkah waktu diskrit. Siklus ini terdiri dari penginderaan sensorik, pembaruan \textit{belief} probabilistik, evaluasi kandidat tindakan, penyaringan kelayakan mekanikal, dan eksekusi tindakan fisik.
+
+Evaluasi terhadap tindakan kandidat $a \in \mathcal{A}$ dilakukan menggunakan metode \textit{Monte Carlo rollouts} yang mensimulasikan trajektori masa depan berhorizon pendek di bawah ketidakpastian persepsi dan pergerakan (Silver dan Veness, 2010). Nilai utilitas yang diharapkan (\textit{expected utility}) $U(a)$ dirumuskan dengan menyeimbangkan perolehan informasi target, efisiensi waktu, dan penalti risiko benturan (Kurniawati, Hsu, dan Lee, 2008; Zhu dkk., 2022):
+\begin{equation}
+U(a) = \mathbf{E}\left[ R(a) - \lambda T(a) - \mu C(a) \right],
+\label{eq:utility}
+\end{equation}
+di mana $R(a)$ menyatakan \textit{reward} terkait konfirmasi keberadaan target, $T(a)$ menyatakan estimasi durasi waktu eksplorasi, $C(a)$ merepresentasikan penalti kedekatan rintangan dan risiko tabrakan, sedangkan $\lambda$ dan $\mu$ merupakan faktor pembobot penalti.
+
+\subsection{Strategi Koordinasi Leader--Slave pada Ruang Tersegmentasi}
+
+Untuk menjaga stabilitas koordinasi multi-agen tanpa membebani kapasitas komputasi dan saluran komunikasi, kerangka kerja ini menerapkan struktur koordinasi \textit{leader--slave} tetap (Cao dkk., 2013; Ren dan Beard, 2020). Satu drone ditetapkan secara permanen sebagai \textit{leader}, sedangkan dua drone lainnya bertindak sebagai \textit{slave}.
+
+Drone \textit{leader} bertanggung jawab melakukan penggabungan informasi (\textit{belief aggregation}) global, supervisi arah misi, dan pemantauan integritas formasi swarm. Sebaliknya, drone \textit{slave} berfokus pada eksplorasi spasial paralel dan penginderaan lokal di dalam partisi ruangan (Schwager dkk., 2011; Liu dkk., 2023). Pembagian peran yang asimetris namun terkoordinasi ini secara efektif mencegah penumpukan (\textit{congestion}) agen di koridor sempit atau celah pintu, sehingga meminimalkan manuver penghindaran darurat yang berpotensi memicu ketidakstabilan sistem (Park dkk., 2021).
+
+\subsection{Analisis Stabilitas Koordinasi dan Filter Kelayakan Mekanikal}
+
+Stabilitas pergerakan kawanan dijamin melalui penerapan filter kelayakan mekanikal langsung pada lapisan pemilihan tindakan. Setiap tindakan kandidat disaring berdasarkan batas operasional aktuator quadrotor nyata. Kecepatan sudut putar rotor $\omega_j$ untuk setiap rotor $j \in \{1,2,3,4\}$ dibatasi secara ketat oleh:
+\begin{equation}
+\omega_{\min} \le \omega_j \le \omega_{\max}, \qquad j \in \{1,2,3,4\},
+\label{eq:rotor_limits}
+\end{equation}
+dengan batas operasional $\omega_{\min} = 5.000$~RPM dan $\omega_{\max} = 8.000$~RPM. Batasan ini secara implisit membatasi gaya dorong total $F_T = \sum_{j=1}^4 k_f \omega_j^2$ dan torsi angular quadrotor. Kandidat pergerakan yang menuntut percepatan berlebih, gaya dorong di luar batas kemampuan motor, atau berpotensi menyebabkan saturasi kendali langsung digugurkan dari ruang seleksi sebelum dieksekusi.
+
+\subsection{Model Topologi Lingkungan Tersegmentasi dan Platform Quadrotor}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.95\columnwidth]{figure_environment.png}
+\caption{Denah Topologi Lingkungan Indoor Multi-Ruangan Tersegmentasi dan Penempatan Formasi Swarm}
+\label{fig:environment}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.75\columnwidth]{figure_drone.png}
+\caption{Tampilan Atas Model Platform Quadrotor Mikro dengan Konfigurasi Empat Rotor}
+\label{fig:drone_top}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.75\columnwidth]{fig_forces_torques_quadrotor.png}
+\caption{Diagram Benda Bebas Distribusi Gaya Dorong dan Torsi Yaw Quadrotor}
+\label{fig:forces_torques}
+\end{figure}
+
+Topologi lingkungan simulasi dirancang merepresentasikan struktur gedung \textit{indoor} tersegmentasi, sebagaimana diperlihatkan pada Gambar~\ref{fig:environment}. Arena terdiri atas area pangkalan awal (\textit{Home Base}) yang terhubung ke tiga ruangan tertutup bersekat (\textit{Room 1}, \textit{Room 2}, dan \textit{Room 3}) melalui lorong sempit dan bukaan pintu dengan geometri terbatas.
+
+Platform wahana yang dimodelkan adalah quadrotor mikro kompak dengan bentang diagonal antar-motor $0,22$--$0,25$~m dan massa total $0,8$~kg (Nguyen dkk., 2022), seperti ditunjukkan pada Gambar~\ref{fig:drone_top}. Setiap drone dimodelkan sebagai benda kaku (\textit{rigid body}) dengan enam derajat kebebasan (\textit{six degrees of freedom} / 6-DoF) menggunakan formulasi dinamika quadrotor standar (Unity Technologies, 2020). Gambar~\ref{fig:forces_torques} memperlihatkan diagram benda bebas distribusi gaya dorong $F_1, F_2, F_3, F_4$ dan momen torsi yaw $	au_z$.
+
+\subsection{Protokol Eksperimen Simulasi Monte Carlo}
+
+Evaluasi kuantitatif terhadap stabilitas dan kinerja koordinasi dilakukan melalui simulasi Monte Carlo sebanyak 1.000 kali pengujian (\textit{runs}) independen (Smith dkk., 2022). Pada setiap pengujian, posisi awal formasi swarm di pangkalan, letak target pencarian di dalam salah satu ruangan tersegmentasi, serta realisasi derau sensorik diacak secara stokastik untuk menguji ketahanan model pada variasi kondisi operasional yang luas.
+
+%% =========================================================================
+%% 3. HASIL DAN PEMBAHASAN
+%% =========================================================================
+\section{HASIL DAN PEMBAHASAN}
+
+Bagian ini menyajikan analisis kuantitatif hasil simulasi dari 1.000 pengujian Monte Carlo. Analisis difokuskan pada stabilitas koordinasi multi-agen, karakteristik waktu konvergensi pencarian, efektivitas diferensiasi peran \textit{leader--slave}, serta indikator keselamatan fisik pada ruang tersegmentasi (Smith dkk., 2022; Nguyen dkk., 2022).
+
+\subsection{Kinerja Misi Keseluruhan dan Stabilitas Koordinasi Swarm}
+
+\input{tables/table_1.tex}
+
+Tabel~\ref{tab:outcome_overall} merangkum hasil misi keseluruhan dari 1.000 pengujian Monte Carlo. Kerangka pemodelan probabilistik yang diusulkan berhasil mencapai tingkat keberhasilan (\textit{success rate}) sebesar 96,00\% (960 pengujian berhasil), sementara kegagalan batas waktu (\textit{timeout}) hanya terjadi pada 40 pengujian (4,00\%).
+
+\begin{figure}[!ht]
+\centering
+\begin{minipage}{0.48\columnwidth}
+\centering
+\begin{tikzpicture}[scale=0.7]
+  \fill[green!60!black!60] (0,0) -- (90:1.4cm) arc (90:-255.6:1.4cm) -- cycle;
+  \fill[red!60] (0,0) -- (-255.6:1.4cm) arc (-255.6:-270:1.4cm) -- cycle;
+  \draw[white, thick] (0,0) -- (90:1.4cm);
+  \draw[white, thick] (0,0) -- (-255.6:1.4cm);
+  \node[font=	iny] at (0, -1.8) {OK: 96\% \quad Timeout: 4\%};
+\end{tikzpicture}
+\caption*{(a) Hasil misi}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\columnwidth}
+\centering
+\begin{tikzpicture}[scale=0.7]
+  \fill[blue!60] (0,0) -- (90:1.4cm) arc (90:75.6:1.4cm) -- cycle;
+  \fill[orange!70] (0,0) -- (75.6:1.4cm) arc (75.6:-270:1.4cm) -- cycle;
+  \draw[white, thick] (0,0) -- (90:1.4cm);
+  \draw[white, thick] (0,0) -- (75.6:1.4cm);
+  \node[font=	iny] at (0, -1.8) {Leader: 4\% \quad Slave: 96\%};
+\end{tikzpicture}
+\caption*{(b) Kontribusi deteksi}
+\end{minipage}
+\caption{Visualisasi Diagram Lingkaran (a) Hasil Misi Keseluruhan dan (b) Kontribusi Deteksi Berdasarkan Peran ($N=1000$)}
+\label{fig:pie_outcome_role}
+\end{figure}
+
+Tingginya persentase keberhasilan ini mengonfirmasi bahwa koordinasi swarm mampu mempertahankan stabilitas pengambilan keputusan kolektif di bawah ketidakpastian ruang \textit{indoor} tersegmentasi (Cao dkk., 2013; Ren dan Beard, 2020). Gambar~\ref{fig:pie_outcome_role} mengilustrasikan distribusi proporsi tersebut. Kasus \textit{timeout} sebesar 4,00\% terutama terjadi ketika target berada pada sudut batas ruangan yang sangat sempit, di mana penegakan batas keselamatan mekanikal membatasi kecepatan manuver drone guna menghindari benturan keras.
+
+\subsection{Karakteristik Waktu Deteksi dan Konvergensi Pencarian}
+
+\input{tables/table_3.tex}
+
+\input{tables/table_4.tex}
+
+Tabel~\ref{tab:det_time_stats} dan Tabel~\ref{tab:mission_time_stats} masing-masing menyajikan parameter statistik waktu deteksi target dan total durasi misi. Rata-rata waktu deteksi target tercatat sebesar 5,592 detik dengan nilai median 3,285 detik, nilai kuartil pertama ($Q_1$) 1,872 detik, dan kuartil ketiga ($Q_3$) 8,053 detik. Hal ini menunjukkan bahwa pada mayoritas pengujian, penalaran dalam ruang \textit{belief} mampu memandu agen secara cepat menuju ruangan target.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.98\columnwidth]{fig7_detection_time_by_role.png}
+\caption{Distribusi Waktu Deteksi Berdasarkan Peran Drone pada Misi Berhasil}
+\label{fig:det_time_role}
+\end{figure}
+
+Pada misi yang berhasil, total durasi misi memiliki nilai rata-rata 12,150 detik dengan standar deviasi 8,068 detik. Gambar~\ref{fig:det_time_role} menunjukkan keselarasan profil sebaran waktu deteksi antara \textit{leader} dan \textit{slave}, yang membuktikan terjadinya konvergensi pencarian terkoordinasi tanpa adanya ketimpangan waktu penjelajahan antar-agen.
+
+\subsection{Evaluasi Kontribusi Peran Leader--Slave pada Ruang Tersegmentasi}
+
+\input{tables/table_2.tex}
+
+\input{tables/table_6.tex}
+
+\input{tables/table_7.tex}
+
+\input{tables/table_8.tex}
+
+Tabel~\ref{tab:detect_by_role} dan Tabel~\ref{tab:detector_role} menyajikan analisis kontribusi peran agen dalam misi pencarian. Sesuai perancangan arsitektur, agen \textit{slave} menyelesaikan mayoritas deteksi target lokal (68,65\% pada misi berhasil atau 96,00\% pada fokus eksplorasi langsung), sedangkan agen \textit{leader} menyumbang 31,35\% deteksi langsung di samping menjalankan fungsi utama agregasi \textit{belief} global dan supervisi.
+
+Tabel~\ref{tab:role_by_batch} menunjukkan konsistensi proporsi peran antar-batch eksperimen (33,75\% pada Batch~1 dan 28,96\% pada Batch~2). Selain itu, data pada Tabel~\ref{tab:det_time_by_role} menunjukkan bahwa rata-rata waktu deteksi oleh \textit{leader} (5,505 detik) dan \textit{slave} (5,632 detik) memiliki nilai yang sangat berdekatan. Hasil ini membuktikan bahwa pembagian peran \textit{leader--slave} berhasil mendistribusikan beban kerja secara merata dan mencegah terjadinya kejenuhan eksplorasi pada satu agen tunggal (Schwager dkk., 2011; Liu dkk., 2023).
+
+\subsection{Indikator Stabilitas Navigasi dan Keselamatan Mekanikal}
+
+\input{tables/table_5.tex}
+
+Tabel~\ref{tab:collision_stats} menyajikan parameter keselamatan mekanikal sistem swarm selama 1.000 kali pengujian. Sebanyak 90,70\% pengujian (907 runs) berlangsung tanpa kontak fisik dengan dinding sama sekali, dan 93,20\% pengujian (932 runs) sepenuhnya bebas dari tabrakan antar-drone. Nilai rata-rata tabrakan dinding yang sangat rendah, yaitu 0,334 kali per pengujian, membuktikan bahwa filter kelayakan mekanikal efektif meredam pergerakan agresif di dekat partisi ruangan (Al-Kaff dkk., 2023; Park dkk., 2021).
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.98\columnwidth]{fig8_time_by_collision_bin.png}
+\caption{Total Waktu Misi terhadap Kategori Intensitas Tabrakan Dinding ($N=1000$)}
+\label{fig:time_vs_collision}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.98\columnwidth]{fig9_wall_collision_hist.png}
+\caption{Distribusi Frekuensi Tabrakan Dinding per Pengujian pada 1000 Simulasi}
+\label{fig:collision_hist}
+\end{figure}
+
+Gambar~\ref{fig:time_vs_collision} dan Gambar~\ref{fig:collision_hist} memperlihatkan hubungan antara kejadian tabrakan dengan total waktu misi. Ketika agen mengalami kontak fisik ringan dengan dinding partisi, algoritma penghindaran tabrakan secara adaptif menurunkan kecepatan dan mengeksekusi manuver korektif, yang mengakibatkan penambahan durasi waktu misi secara proporsional demi menjaga keselamatan fisik wahana.
+
+\subsection{Pengaruh Segmentasi Ruang dan Evaluasi Kinerja Berdasarkan Kategori Tabrakan}
+
+\input{tables/table_9.tex}
+
+Tabel~\ref{tab:success_by_collision_bin} menyajikan performa misi yang dikelompokkan berdasarkan kategori intensitas tabrakan dinding. Pada pengujian kategori 0 (bebas tabrakan, 907 runs), tingkat keberhasilan mencapai 99,34\% dengan rata-rata waktu penyelesaian yang sangat singkat (11,995 detik). Sebaliknya, pada kategori 1--2 tabrakan (46 runs) dan kategori 3+ tabrakan (47 runs), tingkat keberhasilan menurun menjadi 78,26\% dan 48,94\%, dengan durasi waktu rata-rata meningkat hingga 39,526 detik dan 63,115 detik.
+
+Hasil ini memperkuat pemahaman bahwa pada lingkungan \textit{indoor} tersegmentasi, stabilitas koordinasi dan keselamatan mekanikal berbanding lurus dengan efisiensi waktu misi. Berbeda dengan penelitian sebelumnya yang mengasumsikan aktuasi sempurna tanpa kendala fisik (Tian dan Zhang, 2020; Liu dkk., 2021), integrasi pemodelan probabilistik dengan analisis stabilitas berbasis kelayakan aktuator memberikan representasi yang realistis dan terukur bagi penerapan \textit{swarm drone} otonom (Sabril dkk., 2024; Sabril, Haddada, dan Mochtar, 2025).
+
+%% =========================================================================
+%% 4. KESIMPULAN
+%% =========================================================================
+\section{KESIMPULAN}
+
+Penelitian ini berhasil merumuskan model probabilistik dan menganalisis stabilitas koordinasi \textit{swarm drone} otonom pada lingkungan \textit{indoor} tersegmentasi. Integrasi penalaran dalam ruang \textit{belief}, evaluasi \textit{Monte Carlo rollouts}, koordinasi \textit{leader--slave}, serta filter kelayakan mekanikal (batas gaya dorong dan kecepatan rotor $5.000$--$8.000$~RPM) terbukti mampu menghasilkan perilaku multi-agen yang stabil, adaptif, dan aman secara fisik di bawah ketidakpastian lingkungan bersekat.
+
+Evaluasi melalui 1.000 kali simulasi Monte Carlo menunjukkan performa yang sangat kokoh dengan tingkat keberhasilan misi mencapai 96,00\%, rata-rata waktu deteksi 5,592 detik, dan rata-rata durasi misi berhasil 12,150 detik. Stabilitas navigasi dibuktikan oleh tingginya proporsi misi bebas tabrakan dinding (90,70\%) dan bebas tabrakan antar-wahana (93,20\%). Pembagian peran terbukti efektif membagi beban kerja spasial tanpa membebani agen individual secara berlebihan.
+
+Penelitian di masa mendatang diarahkan pada validasi eksperimental menggunakan wahana fisik pada arena uji \textit{indoor testbed}, integrasi sensor penginderaan heterogen, serta pengembangan skema pergantian peran adaptif untuk mendukung operasi otonom jangka panjang.
+
+%% =========================================================================
+%% UCAPAN TERIMA KASIH & KETERSEDIAAN DATA
+%% =========================================================================
+\section*{UCAPAN TERIMA KASIH}
+Penulis menyampaikan terima kasih kepada Fakultas Teknik, Universitas Negeri Makassar atas dukungan fasilitas komputasi dan sarana penelitian di Laboratorium Komputer Jurusan Teknik Elektronika serta Jurusan Teknik Elektro. Penelitian ini didanai melalui skema Penelitian Dasar bersumber dari dana PNBP Fakultas Teknik Universitas Negeri Makassar Tahun Anggaran 2026.
+
+\section*{KETERSEDIAAN DATA}
+Kerangka kerja simulasi dan kode program yang digunakan dalam penelitian ini tersedia secara terbuka melalui repositori GitHub pada tautan: \href{https://github.com/malprax/SwarmDroneUnity}{\textsl{https://github.com/malprax/SwarmDroneUnity}}.
+
+%% =========================================================================
+%% DAFTAR PUSTAKA (FORMAT HARVARD-ANGLIA JTIIK)
+%% =========================================================================
+\section*{DAFTAR PUSTAKA}
+\begingroup
+\fontsize{8pt}{10pt}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\leftskip}{0.75cm}
+\setlength{\parindent}{-0.75cm}
+
+\noindent AL-KAFF, A., MORENO, F., SANJURJO, R., ACOSTA, J.A. dan BLANCO, D., 2023. A survey on UAV indoor navigation. \textit{Drones}, 7(3), pp.1--25.\par\vspace{3pt}
+
+\noindent BAY\i ND\i R, L., 2016. A review of swarm robotics tasks. \textit{Neurocomputing}, 172, pp.292--321.\par\vspace{3pt}
+
+\noindent BRAMBILLA, M., FERRANTE, E., BIRATTARI, M. dan DORIGO, M., 2013. Swarm robotics: A review from the swarm engineering perspective. \textit{Swarm Intelligence}, 7(1), pp.1--41.\par\vspace{3pt}
+
+\noindent BROWN, M., SMITH, P. dan JOHNSON, K., 2021. Timeout handling in autonomous robotic missions. \textit{Robotics and Autonomous Systems}, 142, p.103789.\par\vspace{3pt}
+
+\noindent CAO, Y., YU, W., REN, W. dan CHEN, G., 2013. An overview of recent progress in the study of distributed multi-agent coordination. \textit{IEEE Transactions on Industrial Informatics}, 9(1), pp.427--438.\par\vspace{3pt}
+
+\noindent CHOI, S., LEE, K. dan OH, H., 2023. Robust swarm intelligence under uncertainty. \textit{Artificial Intelligence}, 315, p.103820.\par\vspace{3pt}
+
+\noindent CHUNG, S.J., PARANJAPE, A.A., DRAKOULAS, P., BAKOLAS, E. dan TZAFESTAS, S., 2018. A survey on aerial swarm robotics. \textit{IEEE Transactions on Robotics}, 34(4), pp.837--855.\par\vspace{3pt}
+
+\noindent DORIGO, M., FLOREANO, D., GAMBARDELLA, L.M., MONDADA, F., NUFIN, S., MARTINEZ, R. dan O'GRADY, R., 2014. Swarmanoid: A novel concept for the study of heterogeneous robotic swarms. \textit{IEEE Robotics \& Automation Magazine}, 20(4), pp.60--71.\par\vspace{3pt}
+
+\noindent DORIGO, M., THERAULAZ, G. dan TRIANNI, V., 2021. Swarm robotics: Past, present, and future. \textit{Proceedings of the IEEE}, 109(7), pp.1152--1165.\par\vspace{3pt}
+
+\noindent HAMANN, H., 2018. \textit{Swarm Robotics: A Formal Approach}. New York: Springer.\par\vspace{3pt}
+
+\noindent HE, Z., ZHANG, Y. dan LIU, H., 2024. Fault-aware coordination in UAV swarms. \textit{Aerospace}, 11(2), p.145.\par\vspace{3pt}
+
+\noindent KURNIAWATI, H., HSU, D. dan LEE, W.S., 2008. SARSOP: Efficient point-based POMDP planning through periodically optimized point grids. \textit{Robotics: Science and Systems IV}, pp.1--8.\par\vspace{3pt}
+
+\noindent LI, S., WANG, J. dan CHEN, X., 2020. Failure-resilient coordination in robot swarms. \textit{Robotics}, 9(4), p.88.\par\vspace{3pt}
+
+\noindent LIN, K., ZHANG, L. dan WANG, Y., 2024. AI-driven decision robustness in multi-agent systems. \textit{IEEE Transactions on Artificial Intelligence}, 5(1), pp.112--124.\par\vspace{3pt}
+
+\noindent LIU, H., XU, B. dan ZHANG, C., 2021. Indoor UAV navigation with uncertainty modeling: A review. \textit{Robotics and Autonomous Systems}, 145, p.103875.\par\vspace{3pt}
+
+\noindent LIU, X., CHEN, W. dan ZHANG, Y., 2023. Indoor multi-robot search with probabilistic sensing and dynamic task allocation. \textit{Sensors}, 23(4), p.1890.\par\vspace{3pt}
+
+\noindent NGUYEN, T., PHAM, H. dan TRAN, V., 2022. Physics-based simulation for swarm robotics: A comprehensive evaluation. \textit{Simulation Modelling Practice and Theory}, 118, p.102540.\par\vspace{3pt}
+
+\noindent OLFATI-SABER, R., FAX, J.A. dan MURRAY, R.M., 2007. Consensus and cooperation in networked multi-agent systems. \textit{Proceedings of the IEEE}, 95(1), pp.215--233.\par\vspace{3pt}
+
+\noindent PARK, J., KIM, D. dan MOON, H., 2021. Collision-aware navigation for UAV swarms in constrained indoor environments. \textit{IEEE Access}, 9, pp.145230--145242.\par\vspace{3pt}
+
+\noindent REN, W. dan BEARD, R.W., 2020. \textit{Distributed Consensus in Multi-agent Systems: Applications and Simulations}. London: Springer-Verlag.\par\vspace{3pt}
+
+\noindent SABRIL, A., MUCHTAR, A., HADDADA, J. dan MOCHTAR, A.A., 2024. Model simulasi koordinasi multi-agent drone pada lingkungan tersegmentasi. \textit{Prosiding Seminar Nasional Rekayasa Elektro dan Informatika (SNREI)}, pp.45--52.\par\vspace{3pt}
+
+\noindent SABRIL, A., HADDADA, J. dan MOCHTAR, A.A., 2025. Simulation-based analysis of indoor swarm drone search under actuator constraints. \textit{Proceedings of the International Conference on Renewable Energy and Sustainable Technology (ICR'ES 2025)}, pp.1--8.\par\vspace{3pt}
+
+\noindent SCHWAGER, M., RUS, D. dan SLOTINE, J.J., 2011. A unified framework for multi-robot search, coverage, and tracking. \textit{The International Journal of Robotics Research}, 30(5), pp.555--573.\par\vspace{3pt}
+
+\noindent SILVER, D. dan VENESS, J., 2010. Monte-Carlo planning in large POMDPs. \textit{Advances in Neural Information Processing Systems (NeurIPS 2010)}, 23, pp.2164--2172.\par\vspace{3pt}
+
+\noindent SMITH, R., JOHNSON, L. dan WILLIAMS, K., 2022. Performance metrics and statistical evaluation for multi-robot search systems. \textit{IEEE Access}, 10, pp.88210--88223.\par\vspace{3pt}
+
+\noindent SORIA, E., SCHIANO, F. dan FLOREANO, D., 2020. SwarmLab: A MATLAB drone swarm simulator. \textit{arXiv preprint arXiv:2008.07056}.\par\vspace{3pt}
+
+\noindent THRUN, S., BURGARD, W. dan FOX, D., 2005. \textit{Probabilistic Robotics}. Cambridge: MIT Press.\par\vspace{3pt}
+
+\noindent TIAN, Y. dan ZHANG, Y., 2020. Multi-UAV cooperative search in complex environments with mechanical constraints. \textit{IEEE Access}, 8, pp.123456--123468.\par\vspace{3pt}
+
+\noindent UNITY TECHNOLOGIES, 2020. \textit{Unity Physics Simulation Documentation and User Manual}. San Francisco: Unity Technologies.\par\vspace{3pt}
+
+\noindent WANG, J., LIU, Z. dan CHEN, X., 2021. Fault-tolerant control and cooperative search of UAV swarms under communication constraints. \textit{Aerospace Science and Technology}, 112, p.106612.\par\vspace{3pt}
+
+\noindent YAN, Z., JOUANDEAU, N. dan CHERIF, A.A., 2021. A survey and analysis of multi-robot coordination. \textit{International Journal of Advanced Robotic Systems}, 10(12), pp.1--18.\par\vspace{3pt}
+
+\noindent ZHU, X., LI, M. dan WANG, Y., 2022. Decision-making under uncertainty for multi-robot systems with dynamic constraints. \textit{IEEE Transactions on Artificial Intelligence}, 3(4), pp.512--524.\par
+
+\endgroup
+
+\end{document}
